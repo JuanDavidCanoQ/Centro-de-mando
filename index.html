@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-es="Centro de mando con agentes | Juan David Cano" data-en="Command center with agents | Juan David Cano">Centro de mando con agentes | Juan David Cano</title>
+<meta name="description" content="Cinco agentes revisan las ventas del día, las comparan con otros reportes, actualizan el tablero y avisan lo que una persona debe decidir. Empresa ficticia y datos sintéticos." data-en="Five agents check the day’s sales, compare them with other reports, update the dashboard and flag what a person must decide. Fictional company and synthetic data.">
+<meta name="author" content="Juan David Cano">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://jdc-centro-de-mando.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jdc-centro-de-mando.vercel.app/"><meta property="og:title" content="Centro de mando con agentes · Juan David Cano"><meta property="og:description" content="Cinco agentes revisan las ventas del día y una persona decide lo que no cuadra. Empresa ficticia, datos sintéticos.">
+<meta property="og:image" content="https://jdc-centro-de-mando.vercel.app/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238FA8FF%22/%3E%3Cstop offset=%221%22 stop-color=%22%237FD4F2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230B1120%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2210.5%22 fill=%22none%22 stroke=%22%23374863%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225.4%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2222.8%22 cy=%228%22 r=%222.2%22 fill=%22%237FD4F2%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== JDC-BASE v1 · INICIO · copiar idéntico desde el sistema de diseño; no editar en la página ===== */
+/* v1.1 (2026-11-21): contraste AA en tema claro (tokens X-text, --link), texto oscuro sobre degradado, sección activa en la barra */
+/* v1.2 (2026-12-24): Inicio, migas, anterior/siguiente, enlace externo, saltar al contenido, tarjeta de alto igual, pie común y 404 */
+/* v1.3 (2026-12-24): presentación, texto de tarjetas, etiquetas, estados, cifras, tablas, capturas y ventanas se definen aquí, no en cada página */
+/* Letra provisional con las medidas de Manrope: mientras carga la fuente, los renglones no cambian y la página no salta */
+@font-face{font-family:'Manrope respaldo';font-weight:400 500;src:local('Arial'),local('Liberation Sans');size-adjust:103.4%;ascent-override:103%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:100.2%;ascent-override:106.4%;descent-override:29.9%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:800;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:102.8%;ascent-override:103.7%;descent-override:29.2%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:400 500;src:local('Roboto'),local('Roboto Regular');size-adjust:103.3%;ascent-override:103.2%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:600 800;src:local('Roboto Bold'),local('Roboto-Bold');size-adjust:107.4%;ascent-override:99.3%;descent-override:27.9%;line-gap-override:0%}
+@font-face{font-family:'JetBrains Mono respaldo';font-weight:400 800;src:local('Courier New'),local('Roboto Mono'),local('Liberation Mono');ascent-override:102%;descent-override:30%;line-gap-override:0%}
+:root{
+  --ink:#F4F6FB; --panel:#FFFFFF; --panel-2:#EEF2F9;
+  --line:#E1E7F0; --line-strong:#C7D1E0;
+  --text:#1B2233; --text-dim:#5A6478; --text-faint:#626B7E;
+  --grad-a:#6E8CF5; --grad-b:#5FC1E8;
+  --grad:linear-gradient(135deg,var(--grad-a),var(--grad-b));
+  --orange:#DD6B20; --orange-fill:#F2994A;
+  --mint:#0F9D6E; --mint-soft:#E1F5EC;
+  --violet:#7C6CF0; --rose:#E2649B; --cyan:#2BB3D6; --gold:#D9A227;
+  --red:#D6432E;
+  --on-grad:#0B1120;
+  /* Texto en color (v1.1): texto pequeño usa X-text; rellenos, barras y bordes usan el token base */
+  --gold-text:#856000; --mint-text:#0A7350; --cyan-text:#0B7490; --orange-text:#A94F10; --orange-fill-text:#A94F10;
+  --rose-text:#B8336E; --red-text:#B7351F; --violet-text:#5B4BD6; --grad-a-text:#4560CF; --link:#4560CF;
+  --nav-bg:rgba(244,246,251,0.86);
+  --shadow:0 1px 2px rgba(27,34,51,.05),0 10px 28px rgba(70,110,220,.08);
+  --shadow-hover:0 4px 14px rgba(27,34,51,.08),0 18px 40px rgba(70,110,220,.14);
+  --shadow-accent:0 6px 18px rgba(70,110,220,.25);
+  --shadow-pop:0 20px 60px rgba(0,0,0,.5);
+  --scrim:rgba(5,9,18,.8);
+  --mono:'JetBrains Mono','JetBrains Mono respaldo',monospace; --sans:'Manrope','Manrope respaldo','Manrope respaldo Android',sans-serif;
+  /* Escala de tipografía (únicos tamaños permitidos) */
+  --fs-label:11px; --fs-small:12.5px; --fs-ui:13.5px; --fs-body:15px;
+  --fs-lead:17px; --fs-h3:15.5px; --fs-h2:20px; --fs-display:30px;
+  --fs-h1:clamp(30px,3.6vw,40px);
+  /* Radios (únicos permitidos, además de 50% para círculos) */
+  --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+  /* Medidas de la estructura */
+  --nav-h:64px; --band-h:52px; --band-gap:10px; --maxw:1180px; --gutter:24px;
+}
+body.theme-dark{
+  --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
+  --line:#25324A; --line-strong:#374863;
+  --text:#E8EDF7; --text-dim:#A7B2C7; --text-faint:#7C8AA3;
+  --grad-a:#8FA8FF; --grad-b:#7FD4F2;
+  --orange:#F2994A; --orange-fill:#F2994A;
+  --mint:#34D399; --mint-soft:#173327;
+  --violet:#A78BFA; --rose:#F48FB6; --cyan:#5FD5F0; --gold:#F0C05A;
+  --red:#F17161;
+  --gold-text:#F0C05A; --mint-text:#34D399; --cyan-text:#5FD5F0; --orange-text:#F2994A; --orange-fill-text:#F2994A;
+  --rose-text:#F48FB6; --red-text:#F17161; --violet-text:#A78BFA; --grad-a-text:#8FA8FF; --link:#8FA8FF;
+  --nav-bg:rgba(11,17,32,0.88);
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 28px rgba(0,0,0,.35);
+  --shadow-hover:0 4px 16px rgba(0,0,0,.32),0 20px 44px rgba(120,170,240,.18);
+}
+
+/* --- Base --- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--nav-h) + var(--band-gap) + var(--band-h) + 12px)}
+html,body{margin:0;padding:0}
+:where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
+:where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
+  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;transition:background .25s ease,color .25s ease}
+:focus-visible{outline:2px solid var(--grad-a);outline-offset:2px}
+
+/* --- Fondo: difuminados + halo del cursor + partículas --- */
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+  radial-gradient(620px circle at 12% 8%,color-mix(in srgb,var(--grad-a) 13%,transparent),transparent 62%),
+  radial-gradient(560px circle at 88% 18%,color-mix(in srgb,var(--grad-b) 11%,transparent),transparent 62%),
+  radial-gradient(520px circle at 70% 82%,color-mix(in srgb,var(--mint) 7%,transparent),transparent 60%),
+  radial-gradient(480px circle at 20% 92%,color-mix(in srgb,var(--orange-fill) 6%,transparent),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--grad-b) 6%,transparent),transparent 70%)}
+.particles-bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:300;transition:width .08s linear}
+
+/* --- Barra superior --- */
+.topnav{position:sticky;top:0;z-index:200;height:var(--nav-h);background:var(--nav-bg);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:var(--maxw);height:100%;margin:0 auto;padding:0 var(--gutter);
+  display:flex;align-items:center;gap:18px}
+.brand-block{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);min-width:0}
+.brand-mark{width:32px;height:32px;position:relative;flex:none;display:flex;align-items:center;justify-content:center}
+.brand-mark .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+.brand-mark .core{width:11px;height:11px;border-radius:50%;background:var(--grad);
+  box-shadow:0 0 14px color-mix(in srgb,var(--grad-b) 60%,transparent)}
+.brand-mark .orbit{position:absolute;inset:0;animation:jdcOrbit 5.5s linear infinite}
+.brand-mark .orbit i{position:absolute;top:-2px;left:50%;margin-left:-2.5px;width:5px;height:5px;border-radius:50%;
+  background:var(--grad-b);box-shadow:0 0 8px var(--grad-b)}
+@keyframes jdcOrbit{to{transform:rotate(360deg)}}
+.brand-name{font-family:var(--mono);font-size:var(--fs-small);font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Botón Inicio: primero a la izquierda en toda página que no sea la portada */
+.nav-home{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 14px;border:1px solid var(--line);
+  border-radius:var(--r-pill);background:var(--panel);color:var(--text);font-size:var(--fs-ui);font-weight:600;
+  text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.nav-home:hover{border-color:var(--grad-a);color:var(--link)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
+.nav-links a{position:relative}
+.nav-links a:hover{color:var(--link)}
+/* Sección activa: la marca el script de sección activa de cada página */
+.nav-links a.active{color:var(--text);font-weight:700}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:var(--r-xs);background:var(--grad)}
+.lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
+  background:var(--panel);flex-shrink:0}
+.lang-toggle button{font-family:var(--mono);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
+  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer}
+.lang-toggle button.active{background:var(--grad);color:var(--on-grad)}
+.theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
+  font-size:var(--fs-body);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.theme-toggle:hover{border-color:var(--grad-a)}
+.nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
+  border-radius:var(--r-xs);position:relative;transition:transform .2s ease,opacity .2s ease}
+.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0}
+.nav-burger span::before{top:-5px}.nav-burger span::after{top:5px}
+.nav-burger[aria-expanded="true"] span{background:transparent}
+.nav-burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+
+/* --- Contenedor y barra de sección fija ---
+   Tarjeta separada de la barra superior por --band-gap; lo que pasa por ese espacio se ve difuminado
+   (::before = velo de ancho completo). El fondo de la tarjeta va en ::after para que los dos desenfoques
+   vean el contenido de atrás (un desenfoque dentro de otro no lo ve). */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 80px;position:relative;z-index:1}
+.sec-head{position:sticky;top:calc(var(--nav-h) + var(--band-gap));z-index:150;min-height:var(--band-h);
+  margin:0 0 18px;padding:0 18px;display:flex;align-items:center;gap:14px}
+.sec-head::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r-md);border:1px solid var(--line);
+  background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:var(--shadow);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+.sec-head::before{content:"";position:absolute;z-index:-2;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  bottom:100%;height:calc(var(--band-gap) + 1px);pointer-events:none;
+  background:color-mix(in srgb,var(--ink) 55%,transparent);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.sec-num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--sec-text,var(--link))}
+.sec-title{margin:0;font-size:var(--fs-h2);font-weight:800;line-height:1.25}
+.sec-kicker{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);
+  position:relative;padding-left:13px}
+.sec-kicker::before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:3px;border-radius:var(--r-xs);background:var(--sec-accent,var(--grad-a))}
+.sec-intro{font-size:var(--fs-body);line-height:1.6;color:var(--text-dim);margin:0 0 18px;max-width:820px}
+
+/* --- Accesibilidad: saltar al contenido, texto solo para lector de pantalla, enlace externo --- */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:var(--r-pill);
+  background:var(--grad);color:var(--on-grad);font-size:var(--fs-ui);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ext-ic{margin-left:3px;opacity:.75}
+
+/* --- Migas de pan --- */
+.crumbs{padding-top:24px;font-size:var(--fs-small);color:var(--text-faint)}
+.crumbs ol{display:flex;gap:8px;margin:0;padding:0;list-style:none}
+.crumbs li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.crumbs li:last-child{display:block;min-width:0;padding:4px 0;overflow:hidden;text-overflow:ellipsis}
+.crumbs li:last-child::before{margin-right:8px}
+.crumbs li + li::before{content:"›";color:var(--text-faint)}
+.crumbs a{color:var(--link);font-weight:600;text-decoration:none;padding:4px 0}
+.crumbs a:hover{text-decoration:underline}
+.crumbs + header{padding-top:32px}
+
+/* --- Presentación: etiqueta, título, entrada, chips y botones, en ese orden --- */
+.hero{padding:32px 0 30px}
+.eyebrow{display:block;margin:0;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.hero h1{margin:12px 0 14px;max-width:960px;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0;max-width:820px;font-size:var(--fs-lead);line-height:1.6;color:var(--text-dim)}
+.by{margin:18px 0 0;font-size:var(--fs-ui);color:var(--text-dim)}
+.by b{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{padding:5px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel);font:600 var(--fs-small)/1.6 var(--mono);color:var(--text-dim)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+section,.section-block{padding:40px 0 6px}
+
+/* --- Rejilla y tarjetas --- */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:stretch}
+.c-3{grid-column:span 3}.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-6{grid-column:span 6}
+.c-7{grid-column:span 7}.c-8{grid-column:span 8}.c-12{grid-column:span 12}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  padding:24px 26px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;
+  transition:transform .18s ease,box-shadow .18s ease}
+.panel:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+/* Brillo que sigue al cursor (la posición la pone jdc-nav.js) */
+.panel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(300px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--accent,var(--sec-accent,var(--grad-a))) 8%,transparent),transparent 72%)}
+.panel:hover::before{opacity:1}
+/* Texto dentro de tarjetas. :where = cualquier clase propia de la página puede ajustarlo */
+.panel :where(h3){margin:0 0 8px;font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+.panel :where(p,li,dd){margin:0;font-size:var(--fs-body);color:var(--text-dim)}
+.panel :where(ul,ol){margin:0;padding-left:18px}
+.panel :where(li + li){margin-top:8px}
+.panel :where(p + p,p + ul,ul + p){margin-top:12px}
+/* Etiqueta de la tarjeta, nota al pie de un bloque y tarjeta de aviso */
+.rot{display:block;margin:0 0 10px;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text,var(--text-faint))}
+.vnote{margin:14px 0 0;font-size:var(--fs-ui);line-height:1.6;color:var(--text-faint)}
+.nota{border-top:3px solid var(--sec-accent,var(--grad-a))}
+/* Estado: terminado o publicado (ok), en uso (uso), en desarrollo o demo (dev), alerta (alerta), datos inventados (sint); sin clase = planeado */
+.estado{display:inline-block;align-self:flex-start;padding:3px 10px;border:1px solid var(--line-strong);border-radius:var(--r-pill);white-space:nowrap;
+  font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim)}
+.estado.ok{color:var(--mint-text);border-color:color-mix(in srgb,var(--mint) 55%,transparent)}
+.estado.uso{color:var(--grad-a-text);border-color:color-mix(in srgb,var(--grad-a) 55%,transparent)}
+.estado.dev{color:var(--orange-fill-text);border-color:color-mix(in srgb,var(--orange-fill) 60%,transparent)}
+.estado.alerta{color:var(--red-text);border-color:color-mix(in srgb,var(--red) 60%,transparent)}
+.estado.sint{color:var(--text-faint);border-style:dashed}
+
+/* --- Cifras destacadas --- */
+.kpis{display:grid;grid-template-columns:repeat(var(--kpi-cols,4),1fr);gap:16px}
+.kpi{min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow)}
+.kpi b{display:block;margin-bottom:4px;font-size:var(--fs-h2);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text)}
+.kpi span{display:block;font-size:var(--fs-small);line-height:1.45;color:var(--text-dim)}
+
+/* --- Tablas: siempre dentro de .tw, para que en celular se desplace la tabla y no la página --- */
+.tw{overflow-x:auto}
+table.vg{width:100%;border-collapse:collapse;font-size:var(--fs-ui)}
+table.vg th{padding:8px 10px;border-bottom:1px solid var(--line-strong);text-align:left;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+table.vg td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text-dim)}
+table.vg tr:last-child td{border-bottom:none}
+table.vg .num{text-align:right}
+table.vg td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--text)}
+table.vg.densa td{padding:6px 10px}
+
+/* --- Capturas: galería, imagen con pie y ampliación --- */
+.gal{display:grid;grid-template-columns:repeat(var(--gal-cols,2),1fr);gap:16px}
+.cap{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.cap:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.cap button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.cap button:focus-visible{outline-offset:-3px}
+.cap img{display:block;width:100%;border-bottom:1px solid var(--line)}
+.cap figcaption{padding:12px 16px 14px;font-size:var(--fs-ui);line-height:1.5;color:var(--text-dim)}
+.cap figcaption b{display:block;font-weight:700;color:var(--text)}
+.cap .n{margin-right:8px;font:700 var(--fs-label)/1.6 var(--mono);color:var(--sec-text,var(--link))}
+.ampliar{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+  background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ampliar.on{display:flex}
+.ampliar img{width:auto;max-width:min(1400px,100%);max-height:100%;border-radius:var(--r-sm);box-shadow:var(--shadow-pop)}
+
+/* --- Ventana sobre la página --- */
+.modal-back{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:20px;
+  background:var(--scrim);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal-back.open{display:flex}
+.modal{position:relative;width:100%;max-width:680px;max-height:86vh;overflow:auto;padding:26px 28px 24px;
+  border:1px solid var(--line);border-top:3px solid var(--accent,var(--sec-accent,var(--grad-a)));border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow-hover)}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+  background:var(--panel-2);color:var(--text-dim);font-size:var(--fs-ui);cursor:pointer}
+.modal-close:hover{color:var(--text);border-color:var(--grad-a)}
+.modal-title{margin:6px 40px 2px 0;font-size:var(--fs-h2);font-weight:800;line-height:1.25;color:var(--text)}
+.modal-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+body.modal-open{overflow:hidden}
+
+/* Tarjeta del catálogo (caso, herramienta, informe, iniciativa): todas del mismo alto.
+   Título de 2 líneas y resumen de 3: el texto se escribe para caber; el recorte es solo respaldo. */
+.case-card{padding:0;display:flex;flex-direction:column}
+.case-thumb{position:relative;aspect-ratio:16/10;background:var(--panel-2);border-bottom:1px solid var(--line);overflow:hidden}
+.case-thumb svg,.case-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.case-num{position:absolute;top:10px;left:10px;z-index:2;padding:4px 9px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-family:var(--mono);font-weight:700;font-size:var(--fs-ui);color:var(--text);box-shadow:var(--shadow)}
+.case-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.case-type{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;line-height:1.4;color:var(--accent-text,var(--link));
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case-card .case-title{margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.3;color:var(--text);min-height:2.6em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.case-card .case-desc{margin:0 0 10px;font-size:var(--fs-small);line-height:1.55;color:var(--text-dim);min-height:4.65em;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.case-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.case-actions > *{white-space:nowrap}
+.case-link{display:inline-flex;align-items:center;gap:4px;padding:6px 0;font-size:var(--fs-small);font-weight:700;
+  color:var(--link);text-decoration:none}
+.case-link:hover{text-decoration:underline}
+.case-link-soon{color:var(--text-faint);cursor:default}
+.case-link-soon:hover{text-decoration:none}
+.case-more{padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel-2);
+  font-family:var(--sans);font-size:var(--fs-small);font-weight:600;color:var(--text-dim);cursor:pointer;
+  transition:border-color .18s ease,color .18s ease}
+.case-more:hover,.case-more:focus-visible{color:var(--text);border-color:var(--line-strong)}
+
+/* --- Pieza anterior y siguiente --- */
+.piece-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.piece-nav a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--panel);box-shadow:var(--shadow);color:var(--text);text-decoration:none;transition:border-color .15s ease}
+.piece-nav a:hover{border-color:var(--grad-a)}
+.piece-nav .next{text-align:right;align-items:flex-end}
+.piece-nav small{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.piece-nav b{font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+
+/* --- Botones: una sola medida --- */
+.btn{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;padding:10px 18px;border-radius:var(--r-pill);
+  border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .15s ease,transform .15s ease,filter .15s ease}
+.btn:hover{border-color:var(--grad-a);color:var(--link);transform:translateY(-1px)}
+.btn.primary{background:var(--grad);border-color:transparent;color:var(--on-grad);box-shadow:var(--shadow-accent)}
+.btn.primary:hover{color:var(--on-grad);filter:brightness(1.07)}
+
+/* --- Pie --- */
+.site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px var(--gutter);text-align:center;
+  font-size:var(--fs-small);color:var(--text-faint)}
+.site-foot a{color:var(--link);font-weight:700;text-decoration:none}
+.foot-in{max-width:calc(var(--maxw) - 2*var(--gutter));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;text-align:left}
+.foot-who b{display:block;font-size:var(--fs-ui);color:var(--text)}
+.foot-who > span{display:block}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-links a{display:inline-flex;align-items:center;padding:6px 0;font-weight:600;color:var(--text-dim)}
+.foot-links a:hover{color:var(--link)}
+
+/* --- Página 404 --- */
+.e404{min-height:calc(100vh - var(--nav-h) - 190px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+.e404 .num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--link)}
+.e404 h1{margin:0;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.e404 p{margin:0;max-width:560px;color:var(--text-dim)}
+
+/* --- Aparición al hacer scroll --- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* --- Tableta: las tarjetas de catálogo pasan de 4 a 2 por fila y la barra se aprieta --- */
+@media (max-width:1080px){
+  .c-3{grid-column:span 6}
+  .nav-home + .brand-block .brand-name{display:none}
+  .nav-links{gap:14px}
+  .kpis{grid-template-columns:repeat(var(--kpi-cols-md,2),1fr)}
+}
+
+/* --- Menú plegado: desde aquí los enlaces de la barra ya no caben en una línea --- */
+@media (max-width:860px){
+  .nav-burger{display:flex}
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--panel);box-shadow:var(--shadow);
+    border-bottom:1px solid var(--line);padding:8px var(--gutter) 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:var(--fs-ui)}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-links a.active{color:var(--link)}
+  .nav-links a.active::after{left:-4px;right:auto;top:13px;bottom:13px;width:3px;height:auto}
+}
+
+/* --- Celular --- */
+@media (max-width:760px){
+  :root{--gutter:16px}
+  .nav-right{gap:10px}
+  .c-3,.c-4,.c-5,.c-6,.c-7,.c-8{grid-column:span 12}
+  .sec-title{font-size:var(--fs-lead)}
+  .gal{grid-template-columns:1fr}
+  .topnav-inner{gap:12px}
+  .foot-in{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:520px){
+  .brand-name{display:none}
+  .piece-nav{grid-template-columns:1fr}
+  .piece-nav .next{text-align:left;align-items:flex-start}
+}
+@media (max-width:360px){ .nav-home + .brand-block{display:none} }
+
+/* --- Movimiento reducido --- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .brand-mark .orbit{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .panel,.panel::before,.cap,.btn,.nav-home,.case-more,.piece-nav a{transition:none}
+}
+
+/* --- Impresión: la navegación no se imprime --- */
+/* Impresión y «Guardar como PDF»: todo el contenido visible, sin controles ni sombras. El tema claro lo pone js/jdc-nav.js */
+@media print{
+  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.particles-bg,.scroll-progress,.btn,.ampliar,.modal-back,
+  body::before,body::after,.sec-head::before,.sec-head::after,.panel::before{display:none!important}
+  html,body{background:none!important}
+  main{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .hero h1 em{background:none!important;color:var(--grad-a-text)!important}
+  .sec-head{position:static!important}
+  h1,h2,h3,.sec-head{break-after:avoid}
+  figure,img,svg,tr,.kpi,.panel{break-inside:avoid}
+  .tw,.gal{overflow:visible!important}
+  .gal{flex-wrap:wrap!important}
+  main svg,main table{min-width:0!important;max-width:100%!important}
+}
+/* ===== JDC-BASE v1 · FIN ===== */
+/* ===== Estilos propios de la página ===== */
+/* ===== JDC componentes v1.3 · solo para páginas con gráficos; va después del bloque base (lo demás ya está en la base) ===== */
+.gr-w{position:relative;margin-top:14px}
+.gr{width:100%;height:auto;display:block}
+.ley{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font:600 var(--fs-label)/1.6 var(--mono);color:var(--text-dim)}
+.ley i{display:inline-block;width:14px;height:3px;border-radius:var(--r-xs);margin-right:6px;vertical-align:middle}
+.gr-tip{position:absolute;top:0;left:0;pointer-events:none;opacity:0;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel-2);box-shadow:var(--shadow);font-size:var(--fs-small);color:var(--text);white-space:nowrap}
+.gr-tabla{margin-top:14px;font-size:var(--fs-ui);color:var(--text-dim)}
+.gr-tabla summary{cursor:pointer;color:var(--link);font-weight:600}
+/* JDC-EXCEPCION: texto de gráficos SVG (la geometría depende de estos tamaños) */
+.gr text{font:500 11px var(--mono);fill:var(--text-faint)}
+/* JDC-EXCEPCION FIN */
+/* Solo lo propio de esta herramienta. Los campos son los mismos del simulador de pronóstico */
+[hidden]{display:none!important}
+.nb{white-space:nowrap}
+.cab{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 14px;margin-bottom:4px}
+.cab h3{margin:0}
+.cab h3:focus{outline:none}
+.opc{display:block;cursor:pointer}
+.opc + .opc{margin-top:10px}
+.opc input{position:absolute;opacity:0;width:1px;height:1px}
+.opc > span{display:block;padding:11px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel-2);transition:border-color .15s ease}
+.opc b{display:block;font-size:var(--fs-ui);font-weight:700;color:var(--text)}
+.opc span span{display:block;font-size:var(--fs-small);line-height:1.45;color:var(--text-dim)}
+.opc:hover > span{border-color:var(--line-strong)}
+.opc input:checked + span{border-color:var(--cyan);box-shadow:inset 3px 0 0 var(--cyan)}
+.opc input:focus-visible + span{outline:2px solid var(--grad-a);outline-offset:2px}
+#pasos{list-style:none;margin:0;padding:0}
+.paso{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:12px 0}
+.paso + .paso{border-top:1px solid var(--line)}
+.paso-n{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line-strong);border-radius:50%;font:700 var(--fs-small)/1 var(--mono);color:var(--cyan-text)}
+.paso p{margin:0;font-size:var(--fs-ui);min-height:3.1em}
+.fila{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.fila.sep{margin-top:16px}
+.fila:not(:has(> :not([hidden]))){display:none}
+.dec{display:flex;flex-direction:column}
+.dec .fila{margin-top:auto;padding-top:14px}
+.dec .prop b{color:var(--text)}
+.arch > p{margin-top:14px}
+.arch label,.campo > label{display:block;margin-bottom:6px;font-size:var(--fs-ui);font-weight:600;color:var(--text)}
+.arch label{margin-top:14px}
+#archivoT{width:100%;resize:vertical;font-family:var(--mono);line-height:1.6;margin-bottom:10px;white-space:pre;overflow:auto}
+#archivoT,select{padding:9px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel-2);font-size:var(--fs-ui);color:var(--text)}
+select{max-width:100%;cursor:pointer}
+#tAct select{padding:5px 8px;font-size:var(--fs-small)}
+.doble{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.doble h4{margin:14px 0 8px;font-size:var(--fs-ui);font-weight:600;color:var(--text)}
+pre,.msg{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel-2);color:var(--text-dim)}
+pre{max-height:200px;overflow:auto;font:500 var(--fs-small)/1.6 var(--mono)}
+.msg{margin-top:12px;font-size:var(--fs-ui);line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.vnote:empty{display:none}
+.campos{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:14px}
+.gr{touch-action:pan-y}
+.gr-tip{white-space:nowrap;z-index:2}
+.tw.alta{max-height:420px;overflow:auto;margin-top:10px}
+#notasL{margin:0;padding-left:18px}
+table.vg th.num{text-align:right}
+table.vg tbody th{font:600 var(--fs-ui)/1.6 var(--sans);letter-spacing:0;text-transform:none;color:var(--text);border-bottom-color:var(--line)}
+table.densa td.num{white-space:nowrap}
+table.densa tbody th{padding:6px 10px}
+table.densa td{vertical-align:middle}
+#tCan tbody tr:last-child :is(th,td){font-weight:700;color:var(--text)}
+.act td:nth-child(3),.act td:nth-child(4){white-space:nowrap}
+.act .estado{margin-left:6px}
+.act td:last-child .estado{margin-left:0}
+.av{display:inline-block;width:64px;height:6px;margin-right:8px;border-radius:var(--r-xs);background:var(--line);vertical-align:middle}
+.av i{display:block;height:100%;border-radius:var(--r-xs);background:var(--cyan)}
+.av-n{font:600 var(--fs-small)/1.6 var(--mono)}
+.reg td{overflow-wrap:anywhere}
+@media (max-width:1080px){#tCan :is(th,td):nth-child(4){display:none}}
+@media (max-width:760px){.doble{grid-template-columns:1fr}
+.meto{min-width:640px}
+:is(.act,.reg) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:is(.act,.reg),:is(.act,.reg) tbody{display:block}
+:is(.act,.reg) tbody tr{display:grid;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+:is(.act,.reg) tbody :is(th,td){display:block;padding:0;border:0}
+.act tbody tr{grid-template-columns:minmax(0,1fr) auto}
+.act tbody td:nth-child(3){white-space:normal}
+.act tbody th{grid-column:1/-1}
+.act tbody :is(td:nth-child(2),td:nth-child(4)){display:none}
+.reg tbody tr{grid-template-columns:22px 1fr}
+.reg tbody :is(td:nth-child(3),td:nth-child(4),td:nth-child(5)){grid-column:2}
+.reg tbody td:empty{display:none}
+.reg tbody td:nth-child(2){font-weight:600;color:var(--text)}
+.reg tbody td:nth-child(5)::before{content:'→ '}
+table.densa :is(th,td){padding-left:4px;padding-right:4px}
+table.vg thead th{letter-spacing:0}
+#archivoT,select,#tAct select{font-size:var(--fs-lead)}}
+</style>
+</head>
+<body class="theme-dark">
+<script id="jdc-pref">
+/* JDC preferencias v1.3 · va justo después de <body>: aplica idioma y tema antes de pintar */
+(function(d){var q=new URLSearchParams(location.search),l=q.get('lang'),t=q.get('theme');
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+if(l==='es'||l==='en')s('jdc-lang',l);
+if(t==='dark'||t==='light')s('jdc-theme',t);else t=g('jdc-theme');
+d.body.classList.toggle('theme-dark',t!=='light')})(document);
+</script>
+
+<div id="prog" class="scroll-progress"></div><canvas id="bg" class="particles-bg" aria-hidden="true"></canvas>
+<a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+<nav class="topnav" aria-label="Principal" data-es-aria="Principal" data-en-aria="Main"><div class="topnav-inner"><a class="nav-home" data-int href="https://jdc-portafolio.vercel.app/#soluciones"><span aria-hidden="true">←</span><span data-es="Inicio" data-en="Home">Inicio</span></a><a class="brand-block" data-int href="https://jdc-portafolio.vercel.app/" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano&#x27;s portfolio"><span class="brand-mark" aria-hidden="true"><span class="ring"></span><span class="core"></span><span class="orbit"><i></i></span></span><span class="brand-name">Juan David Cano</span></a><div class="nav-right"><div class="nav-links" id="navLinks"><a href="#agentes" data-es="Agentes" data-en="Agents">Agentes</a><a href="#decisiones" data-es="Decisiones" data-en="Decisions">Decisiones</a><a href="#tablero" data-es="Tablero" data-en="Dashboard">Tablero</a><a href="#actividades" data-es="Actividades" data-en="Activities">Actividades</a><a href="#registro" data-es="Registro" data-en="Log">Registro</a><a href="#metodo" data-es="Cómo funciona" data-en="How it works">Cómo funciona</a></div><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es" class="active" lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div><button class="theme-toggle" id="tema" type="button" aria-label="Cambiar tema claro u oscuro" data-es-aria="Cambiar tema claro u oscuro" data-en-aria="Switch light or dark theme">☀</button><button class="nav-burger" id="navBurger" type="button" aria-label="Menú" data-es-aria="Menú" data-en-aria="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button></div></div></nav>
+<main class="wrap" id="contenido" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)">
+<nav class="crumbs" aria-label="Ruta de navegación" data-es-aria="Ruta de navegación" data-en-aria="Breadcrumb"><ol><li><a data-int href="https://jdc-portafolio.vercel.app/" data-es="Inicio" data-en="Home">Inicio</a></li><li><a data-int href="https://jdc-portafolio.vercel.app/#soluciones" data-es="Herramientas" data-en="Tools">Herramientas</a></li><li aria-current="page" data-es="Centro de mando con agentes" data-en="Command center with agents">Centro de mando con agentes</li></ol></nav>
+<header class="hero"><span class="eyebrow" data-es="Herramienta · Automatización" data-en="Tool · Automation">Herramienta · Automatización</span><h1><span data-es="Cinco agentes revisan" data-en="Five agents check">Cinco agentes revisan</span> <em data-es="y una persona decide" data-en="and a person decides">y una persona decide</em></h1><p class="lead" data-es="Este centro de mando reúne las actividades de una empresa y a los agentes que cierran las ventas del día: limpian el archivo, lo comparan con otros reportes, actualizan el tablero y escriben el resumen. Si algo no cuadra, se detienen y preguntan." data-en="This command center brings together a company’s activities and the agents that close each day’s sales: they clean the file, compare it with other reports, update the dashboard and write the summary. If something does not add up, they stop and ask.">Este centro de mando reúne las actividades de una empresa y a los agentes que cierran las ventas del día: limpian el archivo, lo comparan con otros reportes, actualizan el tablero y escriben el resumen. Si algo no cuadra, se detienen y preguntan.</p><div class="chips"><span class="chip" data-es="Empresa ficticia, datos sintéticos" data-en="Fictional company, synthetic data">Empresa ficticia, datos sintéticos</span><span class="chip" data-es="Agentes simulados con reglas" data-en="Agents simulated with rules">Agentes simulados con reglas</span><span class="chip" data-es="Cada cambio queda registrado" data-en="Every change is logged">Cada cambio queda registrado</span></div><div class="ctas"><a class="btn primary" href="#agentes" data-es="Ver a los agentes" data-en="See the agents">Ver a los agentes</a><a class="btn" href="#metodo" data-es="Cómo funciona" data-en="How it works">Cómo funciona</a></div></header>
+<section id="agentes"><div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)"><span class="sec-num">01 —</span><h2 class="sec-title" data-es="Los agentes" data-en="The agents">Los agentes</h2></div>
+<p class="sec-intro" data-es="Corren en orden: ninguno trabaja sobre cifras que el anterior no haya terminado de revisar." data-en="They run in order: none works on figures that the previous one has not finished checking.">Corren en orden: ninguno trabaja sobre cifras que el anterior no haya terminado de revisar.</p><div class="grid"><article class="panel c-4 reveal"><span class="rot" data-es="Cierre" data-en="Close">Cierre</span><div id="dias" role="radiogroup" aria-label="Día del cierre" data-es-aria="Día del cierre" data-en-aria="Day of the close"><label class="opc"><input type="radio" name="dia" value="0"><span><b data-es="Viernes 27 de noviembre" data-en="Friday, November 27">Viernes 27 de noviembre</b><span data-es="Todo tiene arreglo automático" data-en="Everything can be fixed automatically">Todo tiene arreglo automático</span></span></label><label class="opc"><input type="radio" name="dia" value="1"><span><b data-es="Sábado 28 de noviembre" data-en="Saturday, November 28">Sábado 28 de noviembre</b><span data-es="No llegó un archivo" data-en="One file did not arrive">No llegó un archivo</span></span></label><label class="opc"><input type="radio" name="dia" value="2" checked><span><b data-es="Lunes 30 de noviembre" data-en="Monday, November 30">Lunes 30 de noviembre</b><span data-es="Hay cifras por decidir" data-en="Some figures need a decision">Hay cifras por decidir</span></span></label></div><div class="fila sep"><button class="btn" type="button" id="correr" data-es="Volver a correr" data-en="Run again">Volver a correr</button></div><p class="vnote" data-es="Andarela no existe: sus ventas, productos y actividades se inventaron desde cero." data-en="Andarela does not exist: its sales, products and activities were made up from scratch.">Andarela no existe: sus ventas, productos y actividades se inventaron desde cero.</p></article>
+<article class="panel c-8 reveal"><ol id="pasos"></ol></article>
+<article class="panel nota c-12 reveal"><span class="rot" data-es="Resultado" data-en="Result">Resultado</span><p id="cierre" role="status"></p><div class="fila"><a class="btn primary" href="#decisiones" id="irDec" hidden><span data-es="Ir a las decisiones" data-en="Go to the decisions">Ir a las decisiones</span></a><button class="btn primary" type="button" id="cargar" hidden data-es="Cargar el archivo de Bodega" data-en="Load the warehouse file">Cargar el archivo de Bodega</button></div></article>
+<article class="panel c-12 reveal"><details class="gr-tabla arch"><summary data-es="Ver los archivos y cambiarlos" data-en="View the files and change them">Ver los archivos y cambiarlos</summary><p data-es="Cambia una cifra, borra una fila o escribe mal un canal, y mira si los agentes lo notan." data-en="Change a figure, delete a row or misspell a channel, and see whether the agents notice.">Cambia una cifra, borra una fila o escribe mal un canal, y mira si los agentes lo notan.</p><label for="archivoT" data-es="Ventas, como llegó del sistema" data-en="Sales, as received from the system">Ventas, como llegó del sistema</label><textarea id="archivoT" rows="10" spellcheck="false" autocomplete="off" aria-describedby="estadoArch"></textarea><div class="fila"><button class="btn primary" type="button" id="usarArch" data-es="Correr con mis cambios" data-en="Run with my changes">Correr con mis cambios</button><button class="btn" type="button" id="original" data-es="Volver al original" data-en="Back to the original">Volver al original</button></div><p class="vnote" id="estadoArch" role="status"></p><div class="doble"><div><h4 data-es="Despachos de Bodega" data-en="Warehouse shipments">Despachos de Bodega</h4><pre id="bodegaT" tabindex="0" role="group" aria-label="Archivo de Bodega" data-es-aria="Archivo de Bodega" data-en-aria="Warehouse file"></pre></div><div><h4 data-es="Facturación de Finanzas" data-en="Finance invoicing">Facturación de Finanzas</h4><pre id="finT" tabindex="0" role="group" aria-label="Archivo de Finanzas" data-es-aria="Archivo de Finanzas" data-en-aria="Finance file"></pre></div></div></details></article>
+</div></section>
+<section id="decisiones"><div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)"><span class="sec-num">02 —</span><h2 class="sec-title" data-es="Decisiones" data-en="Decisions">Decisiones</h2></div>
+<p class="sec-intro" data-es="Lo que los agentes no deben resolver solos. Prueba a rechazar una propuesta y mira qué deja de cuadrar." data-en="What the agents should not settle alone. Try rejecting a proposal and see what stops adding up.">Lo que los agentes no deben resolver solos. Prueba a rechazar una propuesta y mira qué deja de cuadrar.</p><div class="grid"><div class="c-12 grid" id="decs"></div></div></section>
+<section id="tablero"><div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)"><span class="sec-num">03 —</span><h2 class="sec-title" data-es="Tablero" data-en="Dashboard">Tablero</h2></div>
+<div class="grid"><div class="c-12"><p id="tabHasta" class="sec-intro"></p><div class="kpis" id="kTab"></div></div><article class="panel c-6 reveal"><div class="cab"><h3 data-es="Venta diaria de noviembre" data-en="Daily sales in November">Venta diaria de noviembre</h3><span class="origen estado sint">Datos sintéticos</span></div><div class="gr-w" id="gMes"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div><details class="gr-tabla"><summary data-es="Ver los datos" data-en="View the data">Ver los datos</summary><div class="tw alta" tabindex="0" role="group" aria-label="Venta diaria de noviembre" data-es-aria="Venta diaria de noviembre" data-en-aria="Daily sales in November"><table class="vg densa" id="tMes"></table></div></details></article>
+<article class="panel c-6 reveal"><div class="cab"><h3 data-es="Venta por canal, en millones de pesos" data-en="Sales by channel, in millions of pesos">Venta por canal, en millones de pesos</h3><span class="origen estado sint">Datos sintéticos</span></div><div class="tw" tabindex="0" role="group" aria-label="Venta por canal" data-es-aria="Venta por canal" data-en-aria="Sales by channel"><table class="vg densa" id="tCan"></table></div></article>
+<article class="panel nota c-12" id="notas" hidden><span class="rot" data-es="Notas del cierre" data-en="Notes on this close">Notas del cierre</span><ul id="notasL"></ul></article>
+</div></section>
+<section id="mensajes"><div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)"><span class="sec-num">04 —</span><h2 class="sec-title" data-es="Mensajes" data-en="Messages">Mensajes</h2></div>
+<p class="sec-intro" data-es="Los escriben los agentes y los envía una persona." data-en="Agents write them and a person sends them.">Los escriben los agentes y los envía una persona.</p><div class="grid"><article class="panel c-6 reveal"><div class="cab"><h3 data-es="Resumen del día" data-en="Summary of the day">Resumen del día</h3><span class="origen estado sint">Datos sintéticos</span></div><div class="msg" id="resumen" tabindex="0" role="group" aria-label="Resumen del día" data-es-aria="Resumen del día" data-en-aria="Summary of the day"></div><div class="fila sep" id="cRes"><button class="btn" type="button" data-copia="resumen">Copiar</button></div></article>
+<article class="panel c-6 reveal"><div class="cab"><h3 data-es="Borrador para Tecnología" data-en="Draft for IT">Borrador para Tecnología</h3><span class="origen estado sint">Datos sintéticos</span></div><div class="msg" id="correo" tabindex="0" role="group" aria-label="Borrador para Tecnología" data-es-aria="Borrador para Tecnología" data-en-aria="Draft for IT"></div><div class="fila sep" id="cCor"><button class="btn" type="button" data-copia="correo">Copiar</button></div></article>
+</div></section>
+<section id="actividades"><div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)"><span class="sec-num">05 —</span><h2 class="sec-title" data-es="Actividades" data-en="Activities">Actividades</h2></div>
+<p class="sec-intro" data-es="El cierre de ventas es una más. Si se publica con una nota, la tarea de aclararla aparece aquí." data-en="The sales close is one of them. If it is published with a note, the task to clarify it appears here.">El cierre de ventas es una más. Si se publica con una nota, la tarea de aclararla aparece aquí.</p><div class="grid"><div class="c-12 kpis" id="kAct"></div><article class="panel c-12 reveal"><div class="cab"><div class="campos"><div class="campo"><label for="fArea" data-es="Área" data-en="Area">Área</label><select id="fArea"></select></div><div class="campo"><label for="fEst" data-es="Estado" data-en="Status">Estado</label><select id="fEst"></select></div></div><span class="origen estado sint">Datos sintéticos</span></div><div class="tw" tabindex="0" role="group" aria-label="Actividades" data-es-aria="Actividades" data-en-aria="Activities"><table class="vg densa act" id="tAct"></table></div><p id="sinAct" hidden></p><p class="vnote" data-es="Fecha de corte: 1 de diciembre de 2026. Los cambios de estado se borran al recargar la página." data-en="As of December 1, 2026. Status changes are erased when you reload the page.">Fecha de corte: 1 de diciembre de 2026. Los cambios de estado se borran al recargar la página.</p></article>
+</div></section>
+<section id="registro"><div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)"><span class="sec-num">06 —</span><h2 class="sec-title" data-es="Registro" data-en="Log">Registro</h2></div>
+<div class="grid"><article class="panel c-12 reveal"><div class="cab"><h3 data-es="Registro del cierre" data-en="Log for this close">Registro del cierre</h3><span class="origen estado sint">Datos sintéticos</span></div><div class="tw alta" tabindex="0" role="group" aria-label="Registro del cierre" data-es-aria="Registro del cierre" data-en-aria="Log for this close"><table class="vg densa reg" id="tReg"></table></div><div class="fila sep"><button class="btn" type="button" id="aCsv" data-es="Descargar CSV" data-en="Download CSV">Descargar CSV</button></div></article>
+</div></section>
+<section id="metodo"><div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)"><span class="sec-num">07 —</span><h2 class="sec-title" data-es="Cómo funciona" data-en="How it works">Cómo funciona</h2></div>
+<div class="grid"><article class="panel c-12 reveal"><h3 data-es="Qué hace cada agente" data-en="What each agent does">Qué hace cada agente</h3><div class="tw" tabindex="0" role="group" aria-label="Qué hace cada agente" data-es-aria="Qué hace cada agente" data-en-aria="What each agent does"><table class="vg meto"><thead><tr><th scope="col" data-es="Agente" data-en="Agent">Agente</th><th scope="col" data-es="Recibe" data-en="Receives">Recibe</th><th scope="col" data-es="Hace" data-en="Does">Hace</th><th scope="col" data-es="Se detiene cuando" data-en="Stops when">Se detiene cuando</th></tr></thead><tbody><tr><th scope="row" data-es="Datos" data-en="Data">Datos</th><td data-es="Archivo de ventas" data-en="Sales file">Archivo de ventas</td><td data-es="Quita filas repetidas y corrige canales y códigos mal escritos" data-en="Removes repeated rows and fixes misspelled channels and codes">Quita filas repetidas y corrige canales y códigos mal escritos</td><td data-es="Una corrección cambia una cifra registrada" data-en="A fix would change a recorded figure">Una corrección cambia una cifra registrada</td></tr><tr><th scope="row" data-es="Concordancia" data-en="Reconciliation">Concordancia</th><td data-es="Ventas limpias, Bodega y Finanzas" data-en="Clean sales, warehouse and Finance">Ventas limpias, Bodega y Finanzas</td><td data-es="Compara unidades por producto y valor por canal" data-en="Compares units by product and value by channel">Compara unidades por producto y valor por canal</td><td data-es="Falta un archivo o hay una diferencia" data-en="A file is missing or there is a difference">Falta un archivo o hay una diferencia</td></tr><tr><th scope="row" data-es="Tableros" data-en="Dashboards">Tableros</th><td data-es="Ventas ya comparadas" data-en="Reconciled sales">Ventas ya comparadas</td><td data-es="Actualiza cifras, gráfico y notas" data-en="Updates figures, chart and notes">Actualiza cifras, gráfico y notas</td><td data-es="Queda algo sin decidir" data-en="Something is still undecided">Queda algo sin decidir</td></tr><tr><th scope="row" data-es="Resúmenes" data-en="Summaries">Resúmenes</th><td data-es="Tablero publicado" data-en="Published dashboard">Tablero publicado</td><td data-es="Escribe el resumen del día" data-en="Writes the summary of the day">Escribe el resumen del día</td><td data-es="El tablero no está publicado" data-en="The dashboard is not published">El tablero no está publicado</td></tr><tr><th scope="row" data-es="Inconsistencias" data-en="Inconsistencies">Inconsistencias</th><td data-es="Errores de los otros agentes" data-en="Errors from the other agents">Errores de los otros agentes</td><td data-es="Agrupa por causa y deja un borrador" data-en="Groups them by cause and leaves a draft">Agrupa por causa y deja un borrador</td><td data-es="Siempre: una persona lo envía" data-en="Always: a person sends it">Siempre: una persona lo envía</td></tr></tbody></table></div></article>
+<article class="panel c-4 reveal"><h3 data-es="Lo que corrige solo" data-en="What it fixes alone">Lo que corrige solo</h3><p data-es="Errores con una única respuesta posible, como «Tienda en linea». Cada corrección queda en el registro, con el valor anterior." data-en="Errors with only one possible answer, such as a misspelled channel. Every fix stays in the log with the previous value.">Errores con una única respuesta posible, como «Tienda en linea». Cada corrección queda en el registro, con el valor anterior.</p></article>
+<article class="panel c-4 reveal"><h3 data-es="Lo que pregunta" data-en="What it asks">Lo que pregunta</h3><p data-es="Todo lo que cambia una cifra registrada. Muestra la evidencia y propone; la persona aprueba o lo deja como llegó." data-en="Anything that changes a recorded figure. It shows the evidence and makes a proposal; the person approves it or leaves it as received.">Todo lo que cambia una cifra registrada. Muestra la evidencia y propone; la persona aprueba o lo deja como llegó.</p></article>
+<article class="panel c-4 reveal"><h3 data-es="Lo que nunca hace" data-en="What it never does">Lo que nunca hace</h3><p data-es="Publicar cifras sin revisar, borrar el dato original o enviar un mensaje sin que alguien lo lea." data-en="Publish unchecked figures, delete the original data or send a message nobody has read.">Publicar cifras sin revisar, borrar el dato original o enviar un mensaje sin que alguien lo lea.</p></article>
+<article class="panel c-6 reveal"><span class="rot" data-es="Verificación" data-en="Verification">Verificación</span><p id="verdad"></p></article>
+<article class="panel c-6 reveal"><span class="rot" data-es="Límites" data-en="Limits">Límites</span><p data-es="En esta demostración los agentes son reglas programadas que corren en tu navegador; no llaman a un modelo de IA. Un modelo ayudaría a redactar o a leer mensajes, pero las cifras deben salir de reglas que siempre den el mismo resultado." data-en="In this demonstration the agents are programmed rules that run in your browser; they do not call an AI model. A model would help with writing or reading messages, but figures should come from rules that always give the same result.">En esta demostración los agentes son reglas programadas que corren en tu navegador; no llaman a un modelo de IA. Un modelo ayudaría a redactar o a leer mensajes, pero las cifras deben salir de reglas que siempre den el mismo resultado.</p></article>
+</div></section>
+<nav class="piece-nav" aria-label="Más piezas del portafolio" data-es-aria="Más piezas del portafolio" data-en-aria="More portfolio pieces"><a class="prev" data-int href="https://simulador-pronostico.vercel.app/"><small data-es="← Anterior" data-en="← Previous">← Anterior</small><b data-es="Simulador de pronóstico y presupuesto" data-en="Forecast and budget simulator">Simulador de pronóstico y presupuesto</b></a><a class="next" data-int href="https://jdc-finanzas-personales.vercel.app/"><small data-es="Siguiente →" data-en="Next →">Siguiente →</small><b data-es="App de finanzas personales" data-en="Personal finance app">App de finanzas personales</b></a></nav>
+</main>
+<footer class="site-foot"><div class="foot-in"><div class="foot-who"><b>Juan David Cano</b><span>© 2026 · <span data-es="Todos los derechos reservados" data-en="All rights reserved">Todos los derechos reservados</span></span><span><span data-es="Estadísticas de visitas sin cookies" data-en="Cookie-free visit statistics">Estadísticas de visitas sin cookies</span></span></div><div class="foot-links"><a href="mailto:Juandavidzquiceno@gmail.com"><span data-es="Correo" data-en="Email">Correo</span></a><a href="https://www.linkedin.com/in/juan-david-cano-quiceno/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/JuanDavidCanoQ" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="btn" data-int href="https://jdc-portafolio.vercel.app/#soluciones"><span aria-hidden="true">←</span><span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span></a></div></footer>
+<script id="mando">
+/* Los cinco agentes del centro de mando, como reglas. Reciben los archivos tal como llegaron y no conocen los errores que traen.
+   correr(D, i, est): D datos, i cierre, est { ventas: texto cambiado por la persona o null, bodega: true si ya se cargó el archivo que faltaba, dec: { clave: 'si' | 'no' | 'nota' | 'parar' } } */
+var Agentes = (function () {
+  function suma(a, f) { var s = 0; for (var i = 0; i < a.length; i++) s += f ? f(a[i]) : a[i]; return s; }
+  function plano(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
+  /* Letras que hay que cambiar, quitar o agregar para pasar de una palabra a otra */
+  function distancia(a, b) { var f = [], i, j; for (j = 0; j <= b.length; j++) f[j] = j; for (i = 1; i <= a.length; i++) { var d = f[0]; f[0] = i; for (j = 1; j <= b.length; j++) { var x = f[j]; f[j] = Math.min(f[j] + 1, f[j - 1] + 1, d + (a[i - 1] === b[j - 1] ? 0 : 1)); d = x; } } return f[b.length]; }
+  function numero(t) { t = String(t).trim(); return /^-?\d{1,12}$/.test(t) ? +t : /^\d{1,3}(\.\d{3})+$/.test(t) ? +t.replace(/\./g, '') : NaN; }
+  function precioDe(D, dia, p, c) { var d = dia.dcto * (c < 2 ? 1 : .5); return Math.round(D.productos[p][4] * (1 - D.canales[c][3]) * (1 - d) / 100 + 1e-9) * 100; }
+  function indice(D) { if (!D.ix) { D.ix = {}; D.productos.forEach(function (p, i) { D.ix[p[0]] = i; }); } return D.ix; }
+
+  /* ---------- 1 · Datos ---------- */
+  function leer(texto) {
+    return String(texto).replace(/^\ufeff/, '').split(/\r?\n/).map(function (l, i) { return { t: l, n: i + 1 }; }).filter(function (x) { return x.t.trim() && !/^documento;/i.test(x.t.trim()); }).slice(0, 5000).map(function (x) {
+      var c = x.t.split(';'); return { n: x.n, doc: (c[0] || '').trim(), ct: c[1] || '', pt: c[2] || '', u: numero(c[3] === undefined ? '' : c[3]), pr: numero(c[4] === undefined ? '' : c[4]), tot: numero(c[5] === undefined ? '' : c[5]), crudo: x.t, can: null, p: null, fuera: false };
+    });
+  }
+  /* Arregla sola lo que tiene una única respuesta posible. Lo que cambia una cifra registrada queda como propuesta */
+  function datos(D, dia, texto) {
+    var F = leer(texto), autos = [], prop = [], vistos = {}, ix = indice(D), nombres = D.canales.map(function (c) { return plano(c[1]); });
+    F.forEach(function (f) {
+      var k = '$' + [f.doc, plano(f.ct), f.pt.trim(), f.u, f.pr, f.tot].join('|'); if (f.doc && vistos[k]) { f.fuera = true; f.rep = true; autos.push({ tipo: 'repetida', f: f, antes: f.doc, desp: '' }); return; } vistos[k] = 1;
+      var c = D.canales.map(function (x) { return x[1]; }).indexOf(f.ct);
+      if (c < 0) { var q = plano(f.ct), d = nombres.map(function (x) { return distancia(q, x); }), m = Math.min.apply(null, d); if (q && m <= 3 && d.filter(function (x) { return x === m; }).length === 1) { c = d.indexOf(m); autos.push({ tipo: 'canal', f: f, antes: f.ct, desp: D.canales[c][1], can: c }); } }
+      if (c >= 0) f.can = c;
+      if (ix[f.pt] !== undefined) f.p = ix[f.pt]; else { var z = f.pt.toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^AND(\d{3})$/), g = z && 'AND-' + z[1]; if (g && ix[g] !== undefined) { f.p = ix[g]; autos.push({ tipo: 'codigo', f: f, antes: f.pt, desp: g }); } }
+    });
+    F.forEach(function (f) {
+      if (f.fuera) return; function pon(tipo, o) { o.tipo = tipo; o.f = f; o.id = [tipo, f.n, f.crudo].join('|'); prop.push(o); }
+      if (!(f.u > 0) || !(f.pr > 0) || !(f.tot >= 0)) return pon('ilegible', { nuevo: { fuera: true } }); if (f.can === null) return pon('canalno', { antes: f.ct, nuevo: { fuera: true } }); if (f.p === null) return pon('inexistente', { antes: f.pt, nuevo: null });
+      var e = precioDe(D, dia, f.p, f.can), r = f.pr / e, cuadra = Math.abs(f.tot - f.u * f.pr) <= 1;
+      if (r > 1.6 || r < .5) { var p10 = [10, 100, .1].filter(function (x) { return Math.abs(r / x - 1) < .02; })[0], n = p10 ? Math.round(f.pr / p10) : e; return pon('precio', { antes: f.pr, desp: n, veces: p10 || null, esperado: e, nuevo: { pr: n, tot: f.u * n } }); }
+      if (!cuadra) pon('total', { antes: f.tot, desp: f.u * f.pr, nuevo: { tot: f.u * f.pr } });
+    });
+    return { filas: F, autos: autos, prop: prop };
+  }
+  function tabla(texto) { var o = {}; String(texto).split(/\r?\n/).slice(1).forEach(function (l) { var c = l.split(';'); if (c.length === 2) o[c[0]] = +c[1]; }); return o; }
+
+  /* ---------- 2 · Concordancia ---------- */
+  function porProducto(F) { var o = {}; F.forEach(function (f) { if (!f.fuera && f.p !== null) o[f.p] = (o[f.p] || 0) + f.u; }); return o; }
+  function concordancia(D, F, bodega, finanzas) {
+    var v = porProducto(F), b = tabla(bodega), fi = tabla(finanzas), dif = [], n = 0, m = 0;
+    D.productos.forEach(function (p, i) { var x = v[i] || 0, y = b[p[0]] || 0; if (x || y) n++; if (x !== y) dif.push({ tipo: 'bodega', p: i, vendidas: x, despachadas: y, dif: x - y }); });
+    if (dif.length > 6) dif = [{ tipo: 'bodegas', cuantos: dif.length, dif: suma(dif, function (x) { return x.dif; }) }];
+    D.canales.forEach(function (c, k) {
+      m++; var x = suma(F, function (f) { return !f.fuera && f.can === k ? f.tot : 0; }), y = fi[c[1]] || 0; if (Math.abs(x - y) <= 1) return;
+      var ig = F.filter(function (f) { return !f.fuera && f.can === k && Math.abs(f.tot - (x - y)) <= 1; }); dif.push({ tipo: 'finanzas', can: k, ventas: x, facturado: y, dif: x - y, doc: ig.length === 1 ? ig[0].doc : null }); });
+    dif.forEach(function (d) { d.id = ['dif', d.tipo, d.p, d.can, d.cuantos, d.dif].join('|'); }); return { dif: dif, productos: n, canales: m };
+  }
+
+  /* ---------- Todo el proceso ---------- */
+  function correr(D, i, est) {
+    var dia = D.dias[i], dec = est.dec || {}, texto = est.ventas === null || est.ventas === undefined ? dia.ventas : est.ventas, hay = !dia.falta || !!est.bodega, a = datos(D, dia, texto), F = a.filas, crudo = suma(F, function (f) { return f.tot >= 0 ? f.tot : 0; });
+    /* Un código que no existe se busca con dos pistas: el precio y lo que Bodega despachó de más */
+    if (hay) { var v = porProducto(F), b = tabla(dia.bodega); a.prop.forEach(function (q) { if (q.tipo !== 'inexistente') return; var c = D.productos.map(function (p, k) { return k; }).filter(function (k) { return precioDe(D, dia, k, q.f.can) === q.f.pr && (b[D.productos[k][0]] || 0) - (v[k] || 0) === q.f.u; }); if (c.length === 1) { q.desp = D.productos[c[0]][0]; q.nuevo = { p: c[0] }; q.pista = true; } }); }
+    a.prop.forEach(function (q) { if (q.tipo === 'inexistente' && !q.nuevo) q.nuevo = { fuera: true }; q.dec = dec[q.id] === 'si' || dec[q.id] === 'no' ? dec[q.id] : null; });
+    /* La comparación supone aprobadas las propuestas sin decidir: así se ve si la corrección cuadra con los otros reportes */
+    var G = F.map(function (f) { var o = {}; for (var k in f) o[k] = f[k]; return o; }); a.prop.forEach(function (q) { if (q.dec === 'no') return; var g = G[F.indexOf(q.f)]; for (var k in q.nuevo) g[k] = q.nuevo[k]; });
+    var c = hay ? concordancia(D, G, dia.bodega, dia.finanzas) : null; if (c) c.dif.forEach(function (d) { d.dec = dec[d.id] === 'nota' || dec[d.id] === 'parar' ? dec[d.id] : null; });
+    var pen = a.prop.filter(function (q) { return !q.dec; }).length, pd = c ? c.dif.filter(function (d) { return !d.dec; }).length : 0, parar = !!c && c.dif.some(function (d) { return d.dec === 'parar'; }), vacio = !G.some(function (g) { return !g.fuera; }), pub = hay && !pen && !pd && !parar && !vacio, notas = c ? c.dif.filter(function (d) { return d.dec === 'nota'; }) : [];
+    var R = { dia: dia, i: i, filas: F, finales: G, autos: a.autos, prop: a.prop, conc: c, hay: hay, crudo: crudo, venta: suma(G, function (g) { return g.fuera ? 0 : g.tot; }), pendientes: pen + pd, publicado: pub, notas: notas, vacio: vacio,
+      estado: [pen ? 'espera' : 'listo', !hay ? 'falta' : parar ? 'parado' : pd ? 'espera' : 'listo', pub ? (notas.length ? 'nota' : 'listo') : 'nocorre', pub ? 'listo' : 'nocorre', a.autos.length + a.prop.length + (c ? c.dif.length : 0) + (hay ? 0 : 1) ? 'borrador' : 'nada'] };
+    R.tablero = tablero(D, R); R.causas = causas(R); return R;
+  }
+
+  /* ---------- 3 · Tableros ---------- */
+  function tablero(D, R) {
+    var d = +R.dia.f.slice(8), n = R.publicado ? d : d - 1, C = D.canales.map(function (c, k) { var h = R.publicado ? suma(R.finales, function (g) { return !g.fuera && g.can === k ? g.tot : 0; }) : D.mes[n - 1][k], a = suma(D.mes.slice(0, d - 1), function (m) { return m[k]; }); return { can: k, dia: h, mes: a + (R.publicado ? h : 0), pre: D.presupuesto[k] }; });
+    var L = D.lineas.map(function () { return 0; }), top = {}; if (R.publicado) R.finales.forEach(function (g) { if (g.fuera || g.p === null) return; L[D.productos[g.p][3]] += g.tot; top[g.p] = (top[g.p] || 0) + g.tot; });
+    var mejor = Object.keys(top).sort(function (x, y) { return top[y] - top[x]; })[0], T = { dia: suma(C, function (c) { return c.dia; }), mes: suma(C, function (c) { return c.mes; }), pre: suma(C, function (c) { return c.pre; }) };
+    return { hasta: n, canales: C, lineas: L, total: T, serie: D.mes.slice(0, d - 1).map(function (m) { return suma(m); }).concat(R.publicado ? [T.dia] : []), top: mejor === undefined ? null : { p: +mejor, v: top[mejor] }, igual: R.dia.igual, agotados: R.dia.agotados };
+  }
+  /* ---------- 5 · Inconsistencias: agrupa por causa para quien administra el sistema ---------- */
+  function causas(R) {
+    var o = {}; function s(k, x) { (o[k] = o[k] || []).push(x); } R.autos.forEach(function (a) { s(a.tipo, a.f.doc + (a.tipo === 'repetida' ? '' : ' «' + a.antes + '»')); }); R.prop.forEach(function (q) { s(q.tipo, q.f.doc || '#' + q.f.n); });
+    if (!R.hay) s('archivo', ''); if (R.conc) R.conc.dif.forEach(function (d) { s(d.tipo === 'finanzas' ? 'finanzas' : 'bodega', d.tipo === 'bodega' ? 'p' + d.p : d.tipo === 'bodegas' ? '×' + d.cuantos : d.doc || 'c' + d.can); });
+    return ['archivo', 'repetida', 'canal', 'codigo', 'precio', 'total', 'inexistente', 'canalno', 'ilegible', 'bodega', 'finanzas'].filter(function (k) { return o[k]; }).map(function (k) { return { tipo: k, casos: o[k] }; });
+  }
+  return { correr: correr, distancia: distancia, precioDe: precioDe, suma: suma };
+})();
+/* Pantalla del centro de mando. Todo ocurre en el navegador: nada se guarda ni se envía */
+(function () {
+  var D = document, $ = function (i) { return D.getElementById(i); }, DB = {"canales":[["TIE","Tiendas propias","Own stores",0.0],["WEB","Tienda en línea","Online store",0.05],["DIS","Distribuidores","Distributors",0.28],["EMP","Ventas a empresas","Corporate sales",0.15]],"lineas":[["Dormir","Sleep"],["Cargar","Carry"],["Cocinar","Cook"],["Iluminar","Light"],["Vestir","Wear"]],"productos":[["AND-001","Carpa Risco 2 personas","Risco tent, 2-person",0,357900],["AND-002","Carpa Risco 3 personas","Risco tent, 3-person",0,608900],["AND-003","Carpa Risco 4 personas","Risco tent, 4-person",0,782900],["AND-004","Carpa Risco 6 personas","Risco tent, 6-person",0,965900],["AND-005","Carpa Colibrí 2 personas","Colibrí tent, 2-person",0,314900],["AND-006","Carpa Colibrí 3 personas","Colibrí tent, 3-person",0,577900],["AND-007","Saco de dormir Quebrada 10 °C","Quebrada sleeping bag, 10 °C",0,158900],["AND-008","Saco de dormir Quebrada 5 °C","Quebrada sleeping bag, 5 °C",0,275900],["AND-009","Saco de dormir Quebrada 0 °C","Quebrada sleeping bag, 0 °C",0,402900],["AND-010","Saco de dormir Páramo 10 °C","Páramo sleeping bag, 10 °C",0,174900],["AND-011","Saco de dormir Páramo 5 °C","Páramo sleeping bag, 5 °C",0,287900],["AND-012","Saco de dormir Páramo 0 °C","Páramo sleeping bag, 0 °C",0,397900],["AND-013","Colchoneta Quebrada plegable","Quebrada sleeping pad, foldable",0,97900],["AND-014","Colchoneta Quebrada inflable","Quebrada sleeping pad, inflatable",0,243900],["AND-015","Colchoneta Risco plegable","Risco sleeping pad, foldable",0,136900],["AND-016","Colchoneta Risco inflable","Risco sleeping pad, inflatable",0,186900],["AND-017","Colchoneta Laguna plegable","Laguna sleeping pad, foldable",0,148900],["AND-018","Hamaca Bruma sencilla","Bruma hammock, single",0,102900],["AND-019","Hamaca Bruma doble","Bruma hammock, double",0,141900],["AND-020","Hamaca Laguna sencilla","Laguna hammock, single",0,115900],["AND-021","Hamaca Laguna doble","Laguna hammock, double",0,146900],["AND-022","Morral de viaje Bruma 40 L","Bruma travel backpack, 40 L",1,326900],["AND-023","Morral de viaje Bruma 55 L","Bruma travel backpack, 55 L",1,416900],["AND-024","Morral de viaje Bruma 65 L","Bruma travel backpack, 65 L",1,552900],["AND-025","Morral de viaje Roble 40 L","Roble travel backpack, 40 L",1,366900],["AND-026","Morral de viaje Roble 55 L","Roble travel backpack, 55 L",1,441900],["AND-027","Morral de viaje Roble 65 L","Roble travel backpack, 65 L",1,613900],["AND-028","Morral diario Colibrí 18 L","Colibrí daypack, 18 L",1,124900],["AND-029","Morral diario Colibrí 24 L","Colibrí daypack, 24 L",1,172900],["AND-030","Morral diario Colibrí 30 L","Colibrí daypack, 30 L",1,218900],["AND-031","Morral diario Laguna 18 L","Laguna daypack, 18 L",1,134900],["AND-032","Morral diario Laguna 24 L","Laguna daypack, 24 L",1,171900],["AND-033","Morral diario Laguna 30 L","Laguna daypack, 30 L",1,240900],["AND-034","Morral diario Guadua 18 L","Guadua daypack, 18 L",1,109900],["AND-035","Morral diario Guadua 24 L","Guadua daypack, 24 L",1,198900],["AND-036","Canguro Guadua pequeño","Guadua waist pack, small",1,57900],["AND-037","Canguro Guadua grande","Guadua waist pack, large",1,85900],["AND-038","Canguro Colibrí pequeño","Colibrí waist pack, small",1,67900],["AND-039","Canguro Colibrí grande","Colibrí waist pack, large",1,104900],["AND-040","Canguro Niebla pequeño","Niebla waist pack, small",1,56900],["AND-041","Maleta de cabina Roble 35 L","Roble carry-on suitcase, 35 L",1,348900],["AND-042","Maleta de cabina Roble 40 L","Roble carry-on suitcase, 40 L",1,479900],["AND-043","Maleta de cabina Páramo 35 L","Páramo carry-on suitcase, 35 L",1,300900],["AND-044","Maleta de cabina Páramo 40 L","Páramo carry-on suitcase, 40 L",1,507900],["AND-045","Estufa portátil Páramo un puesto","Páramo portable stove, one-burner",2,174900],["AND-046","Estufa portátil Páramo dos puestos","Páramo portable stove, two-burner",2,271900],["AND-047","Estufa portátil Colibrí un puesto","Colibrí portable stove, one-burner",2,175900],["AND-048","Estufa portátil Colibrí dos puestos","Colibrí portable stove, two-burner",2,235900],["AND-049","Estufa portátil Quebrada un puesto","Quebrada portable stove, one-burner",2,117900],["AND-050","Juego de ollas Niebla 2 personas","Niebla cookware set, 2-person",2,149900],["AND-051","Juego de ollas Niebla 4 personas","Niebla cookware set, 4-person",2,253900],["AND-052","Juego de ollas Quebrada 2 personas","Quebrada cookware set, 2-person",2,127900],["AND-053","Juego de ollas Quebrada 4 personas","Quebrada cookware set, 4-person",2,214900],["AND-054","Termo Risco 500 ml","Risco thermos, 500 ml",2,97900],["AND-055","Termo Risco 1 L","Risco thermos, 1 L",2,145900],["AND-056","Termo Niebla 500 ml","Niebla thermos, 500 ml",2,68900],["AND-057","Termo Niebla 1 L","Niebla thermos, 1 L",2,122900],["AND-058","Termo Arrayán 500 ml","Arrayán thermos, 500 ml",2,86900],["AND-059","Termo Arrayán 1 L","Arrayán thermos, 1 L",2,146900],["AND-060","Botella Páramo 600 ml","Páramo water bottle, 600 ml",2,49900],["AND-061","Botella Páramo 750 ml","Páramo water bottle, 750 ml",2,53900],["AND-062","Botella Páramo 1 L","Páramo water bottle, 1 L",2,81900],["AND-063","Botella Sendero 600 ml","Sendero water bottle, 600 ml",2,47900],["AND-064","Botella Sendero 750 ml","Sendero water bottle, 750 ml",2,58900],["AND-065","Botella Sendero 1 L","Sendero water bottle, 1 L",2,86900],["AND-066","Botella Yarumo 600 ml","Yarumo water bottle, 600 ml",2,42900],["AND-067","Botella Yarumo 750 ml","Yarumo water bottle, 750 ml",2,62900],["AND-068","Nevera portátil Laguna 20 L","Laguna cooler, 20 L",2,168900],["AND-069","Nevera portátil Laguna 35 L","Laguna cooler, 35 L",2,361900],["AND-070","Nevera portátil Risco 20 L","Risco cooler, 20 L",2,191900],["AND-071","Nevera portátil Risco 35 L","Risco cooler, 35 L",2,331900],["AND-072","Linterna frontal Páramo 200 lúmenes","Páramo headlamp, 200 lumens",3,88900],["AND-073","Linterna frontal Páramo 350 lúmenes","Páramo headlamp, 350 lumens",3,146900],["AND-074","Linterna frontal Mirador 200 lúmenes","Mirador headlamp, 200 lumens",3,65900],["AND-075","Linterna frontal Mirador 350 lúmenes","Mirador headlamp, 350 lumens",3,137900],["AND-076","Linterna frontal Risco 200 lúmenes","Risco headlamp, 200 lumens",3,85900],["AND-077","Linterna frontal Risco 350 lúmenes","Risco headlamp, 350 lumens",3,163900],["AND-078","Lámpara de carpa Mirador de pilas","Mirador tent lamp, battery",3,53900],["AND-079","Lámpara de carpa Mirador recargable","Mirador tent lamp, rechargeable",3,121900],["AND-080","Lámpara de carpa Risco de pilas","Risco tent lamp, battery",3,53900],["AND-081","Lámpara de carpa Risco recargable","Risco tent lamp, rechargeable",3,118900],["AND-082","Lámpara de carpa Bruma de pilas","Bruma tent lamp, battery",3,58900],["AND-083","Batería externa Quebrada 10.000 mAh","Quebrada power bank, 10,000 mAh",3,134900],["AND-084","Batería externa Quebrada 20.000 mAh","Quebrada power bank, 20,000 mAh",3,232900],["AND-085","Batería externa Yarumo 10.000 mAh","Yarumo power bank, 10,000 mAh",3,138900],["AND-086","Batería externa Yarumo 20.000 mAh","Yarumo power bank, 20,000 mAh",3,227900],["AND-087","Batería externa Bruma 10.000 mAh","Bruma power bank, 10,000 mAh",3,94900],["AND-088","Batería externa Bruma 20.000 mAh","Bruma power bank, 20,000 mAh",3,232900],["AND-089","Panel solar Yarumo 20 W","Yarumo solar panel, 20 W",3,263900],["AND-090","Panel solar Yarumo 30 W","Yarumo solar panel, 30 W",3,501900],["AND-091","Panel solar Risco 20 W","Risco solar panel, 20 W",3,309900],["AND-092","Chaqueta impermeable Bruma hombre","Bruma rain jacket, men",4,218900],["AND-093","Chaqueta impermeable Bruma mujer","Bruma rain jacket, women",4,326900],["AND-094","Chaqueta impermeable Niebla hombre","Niebla rain jacket, men",4,234900],["AND-095","Chaqueta impermeable Niebla mujer","Niebla rain jacket, women",4,396900],["AND-096","Chaqueta impermeable Laguna hombre","Laguna rain jacket, men",4,250900],["AND-097","Chaqueta impermeable Laguna mujer","Laguna rain jacket, women",4,394900],["AND-098","Chaqueta impermeable Sendero hombre","Sendero rain jacket, men",4,298900],["AND-099","Camiseta técnica Ceiba hombre","Ceiba technical T-shirt, men",4,76900],["AND-100","Camiseta técnica Ceiba mujer","Ceiba technical T-shirt, women",4,110900],["AND-101","Camiseta técnica Laguna hombre","Laguna technical T-shirt, men",4,57900],["AND-102","Camiseta técnica Laguna mujer","Laguna technical T-shirt, women",4,107900],["AND-103","Camiseta técnica Yarumo hombre","Yarumo technical T-shirt, men",4,61900],["AND-104","Camiseta técnica Yarumo mujer","Yarumo technical T-shirt, women",4,102900],["AND-105","Camiseta técnica Arrayán hombre","Arrayán technical T-shirt, men",4,80900],["AND-106","Camiseta técnica Arrayán mujer","Arrayán technical T-shirt, women",4,91900],["AND-107","Pantalón convertible Ceiba hombre","Ceiba convertible pants, men",4,184900],["AND-108","Pantalón convertible Ceiba mujer","Ceiba convertible pants, women",4,230900],["AND-109","Pantalón convertible Colibrí hombre","Colibrí convertible pants, men",4,137900],["AND-110","Pantalón convertible Colibrí mujer","Colibrí convertible pants, women",4,215900],["AND-111","Pantalón convertible Mirador hombre","Mirador convertible pants, men",4,150900],["AND-112","Botas Guadua hombre","Guadua hiking boots, men",4,347900],["AND-113","Botas Guadua mujer","Guadua hiking boots, women",4,510900],["AND-114","Botas Sendero hombre","Sendero hiking boots, men",4,277900],["AND-115","Botas Sendero mujer","Sendero hiking boots, women",4,508900],["AND-116","Botas Roble hombre","Roble hiking boots, men",4,354900],["AND-117","Botas Roble mujer","Roble hiking boots, women",4,511900],["AND-118","Medias térmicas Sendero cortas","Sendero thermal socks, short",4,31900],["AND-119","Medias térmicas Sendero largas","Sendero thermal socks, long",4,43900],["AND-120","Medias térmicas Ceiba cortas","Ceiba thermal socks, short",4,31900]],"presupuesto":[931100000,550760000,299450000,146440000],"mes":[[39772000,15507400,0,0],[17591700,17950900,16942800,4853800],[24648800,20254100,16815100,8566700],[21911100,22829500,10522900,5655100],[26308900,15188100,11216100,6474200],[29911900,16618300,15280500,6271100],[55072900,14989900,0,0],[39630700,16779500,0,0],[24341300,19186800,21144600,1782000],[16774000,17581800,14476700,11569400],[18501800,16471100,12629700,6514600],[23654900,15616900,12165500,5854200],[32030900,16003500,13500200,13766600],[49252800,13831500,0,0],[29416600,14404900,0,0],[22274800,19317600,7486300,7372900],[18289900,17832900,13672300,7215500],[24655600,15626300,17156100,5638500],[23018100,19949800,19948100,8801200],[30624300,15114100,19196200,9167700],[44681100,11360800,0,0],[32318900,18835800,0,0],[19913400,21316700,15048300,6854500],[22712000,21939100,11191400,4196000],[21677400,16158700,19613700,3321200],[22159900,13853600,14059900,4614100],[52648700,25126800,27584600,11872400],[66442700,15039200,0,0],[49541200,20532200,0,0],[26526700,28380000,38001100,12048500]],"dias":[{"f":"2026-11-27","ventas":"documento;canal;producto;unidades;precio;total\nV-61001;Distribuidores;AND-067;10;40300;403000\nV-61002;Tienda en línea;AND-111;1;111800;111800\nV-61003;Distribuidores;AND-025;6;235100;1410600\nV-61004;Tiendas propias;AND-022;5;255000;1275000\nV-61005;Tiendas propias;AND-091;3;241700;725100\nV-61006;Tienda en línea;AND-005;3;233300;699900\nV-61007;Distribuidores;AND-111;8;96700;773600\nV-61008;Tienda en línea;AND-025;2;271900;543800\nV-61009;Tienda en línea;AND-086;1;168900;168900\nV-61010;Tiendas propias;AND-106;2;71700;143400\nV-61011;Distribuidores;AND-080;4;34500;138000\nV-61012;Tiendas propias;AND-070;3;149700;449100\nV-61013;Tiendas propias;AND-040;3;44400;133200\nV-61014;Tienda en línea;AND-094;7;174100;1218700\nV-61015;Tienda en línea;AND-020;1;85900;85900\nV-61016;Tienda en línea;AND-067;2;46600;93200\nV-61017;Distribuidores;AND-044;9;325500;2929500\nV-61018;Tiendas propias;AND-080;2;42000;84000\nV-61019;Distribuidor;AND-059;3;94100;282300\nV-61020;Distribuidores;AND-083;3;86400;259200\nV-61021;Tiendas propias;AND-109;4;107600;430400\nV-61022;Tienda en línea;AND-109;1;102200;102200\nV-61023;Tiendas propias;AND-105;9;63100;567900\nV-61024;Tienda en línea;AND-055;5;108100;540500\nV-61025;Tienda en línea;AND-049;1;87400;87400\nV-61026;Tiendas propias;AND-025;1;286200;286200\nV-61027;Tiendas propias;AND-076;4;67000;268000\nV-61028;Tienda en línea;AND-024;1;409700;409700\nV-61026;Tiendas propias;AND-025;1;286200;286200\nV-61029;Tiendas propias;AND-086;2;177800;355600\nV-61030;Tienda en línea;AND-062;7;60700;424900\nV-61031;Distribuidores;AND-020;3;74300;222900\nV-61032;Tienda en línea;AND-100;9;82200;739800\nV-61033;Tiendas propias;AND-046;2;212100;424200\nV-61034;Tiendas propias;AND-097;3;308000;924000\nV-61035;Tienda en línea;AND-078;1;39900;39900\nV-61036;Tiendas propias;AND-039;11;81800;899800\nV-61037;Tienda en línea;AND-104;5;76200;381000\nV-61038;Tiendas propias;AND-005;5;245600;1228000\nV-61039;Tienda en línea;AND-080;1;39900;39900\nV-61040;Tienda en línea;AND-105;5;59900;299500\nV-61041;Ventas a empresas;AND-057;22;93000;2046000\nV-61042;Tiendas propias;AND-035;5;155100;775500\nV-61043;Tiendas propias;AND-112;8;271400;2171200\nV-61044;Distribuidores;AND-112;4;222900;891600\nV-61045;Tiendas propias;AND-092;4;170700;682800\nV-61046;Tienda en línea;AND-110;3;160000;480000\nV-61047;Tiendas propias;AND-048;1;184000;184000\nV-61048;Distribuidores;AND-054;5;62700;313500\nV-61049;Tiendas propias;AND-056;4;53700;214800\nV-61050;Tiendas propias;AND-073;9;114600;1031400\nV-61051;Tiendas propias;AND-079;1;95100;95100\nV-61052;Ventas a empresas;AND-027;5;464400;2322000\nV-61053;Tiendas propias;AND-102;18;84200;1515600\nV-61054;Tienda en línea;AND-073;3;108900;326700\nV-61055;Tiendas propias;AND-041;1;272100;272100\nV-61056;Tienda en línea;AND-096;1;185900;185900\nV-61057;Tiendas propias;AND-017;1;116100;116100\nV-61058;Distribuidores;AND-077;4;105000;420000\nV-61059;Tiendas propias;AND-064;6;45900;275400\nV-61060;Ventas a empresas;AND-078;8;40800;326400\nV-61061;Tiendas propias;AND-055;4;113800;455200\nV-61062;Tienda en línea;AND-120;3;23600;70800\nV-61063;Tiendas propias;AND-104;12;80300;963600\nV-61064;Tienda en línea;AND-053;2;159200;318400\nV-61065;Distribuidores;AND-072;7;57000;399000\nV-61066;Tienda en línea;AND-099;12;57000;684000\nV-61067;Distribuidores;AND-105;2;51800;103600\nV-61068;Tienda en línea;AND-085;1;102900;102900\nV-61069;Tienda en línea;AND-047;3;130300;390900\nV-61070;Distribuidores;AND-006;11;370300;4073300\nV-61071;Tiendas propias;AND-044;1;396200;396200\nV-61072;Distribuidores;AND-109;3;88400;265200\nV-61073;Tiendas propias;AND-029;9;134900;1214100\nV-61074;Tiendas propias;AND-100;7;86500;605500\nV-61075;Tiendas propias;AND-049;6;92000;552000\nV-61076;Tienda en línea;AND-054;5;72500;362500\nV-61077;Tienda en línea;AND-017;1;110300;110300\nV-61078;Tiendas propias;AND-074;3;51400;154200\nV-61079;Tiendas propias;AND-115;2;396900;793800\nV-61080;Tienda en línea;AND-101;3;42900;128700\nV-61081;Tiendas propias;AND-036;5;45200;226000\nV-61082;Distribuidores;AND-102;11;69100;760100\nV-61083;Tiendas propias;AND-067;3;49100;147300\nV-61084;Distribuidores;AND-063;5;30700;153500\nV-61085;Tiendas propias;AND-051;2;198000;396000\nV-61086;Tienda en línea;AND-040;2;42200;84400\nV-61087;Tiendas propias;AND-110;3;168400;505200\nV-61088;Tienda en línea;AND-033;5;178500;892500\nV-61089;Tienda en línea;AND-032;2;127400;254800\nV-61090;Tienda en línea;AND-079;1;90300;90300\nV-61091;Tienda en línea;AND-084;2;172600;345200\nV-61092;Tiendas propias;AND-062;19;63900;1214100\nV-61093;Distribuidores;AND-073;7;94100;658700\nV-61094;Tiendas propias;AND-071;8;258900;2071200\nV-61095;Tienda en línea;AND-056;7;51100;357700\nV-61096;Distribuidores;AND-035;6;127500;765000\nV-61097;Tiendas propias;AND-061;6;42000;252000\nV-61098;Tiendas propias;AND-013;3;76400;229200\nV-61099;Tiendas propias;AND-037;7;67000;469000\nV-61100;Tienda en línea;AND-063;3;35500;106500\nV-61101;Tienda en línea;AND-068;1;125200;125200\nV-61102;Ventas a  empresas;AND-013;10;74100;741000\nV-61103;Tiendas propias;AND-060;6;38900;233400\nV-61104;Tiendas propias;AND-108;3;180100;540300\nV-61105;Tiendas propias;AND-052;1;99800;99800\nV-61106;Tienda en línea;AND-058;1;64400;64400\nV-61107;Distribuidores;AND-057;16;78800;1260800\nV-61108;Tienda en línea;AND-039;7;77700;543900\nV-61109;Distribuidores;AND-040;7;36500;255500\nV-61110;Tiendas propias;AND-081;8;92700;741600\nV-61111;Tienda en línea;AND-074;6;48800;292800\nV-61112;Tiendas propias;AND-063;6;37400;224400\nV-61113;Tiendas propias;AND-021;4;114600;458400\nV-61114;Distribuidores;AND-076;3;55000;165000\nV-61115;Tiendas propias;AND-113;1;398500;398500\nV-61116;Tiendas propias;AND-001;1;279200;279200\nV-61117;Tiendas propias;AND-118;9;24900;224100\nV-61118;Distribuidores;AND-082;4;37700;150800\nV-61119;Tienda en línea;and-106;1;68100;68100\nV-61120;Tiendas propias;AND-077;8;127800;1022400\nV-61121;Ventas a empresas;AND-062;4;62000;248000\nV-61122;Tiendas propias;AND-119;4;34200;136800\nV-61123;Ventas a empresas;AND-047;6;133100;798600\nV-61122;Tiendas propias;AND-119;4;34200;136800\nV-61124;Tienda en línea;AND-103;4;45900;183600\nV-61125;Tiendas propias;AND-027;3;478800;1436400\nV-61126;Tienda en línea;AND-060;4;37000;148000\nV-61127;Distribuidores;AND-119;4;28100;112400\nV-61128;Tienda en linea;AND-013;2;72500;145000\nV-61129;Distribuidores;AND-097;4;253100;1012400\nV-61130;Tienda en línea;AND-057;3;91100;273300\nV-61131;Tiendas propias;AND-053;1;167600;167600\nV-61132;Tienda en línea;AND-016;1;138500;138500\nV-61133;Tienda en línea;AND 026;1;327400;327400\nV-61134;Tiendas propias;AND-068;2;131700;263400\nV-61135;Tiendas propias;AND-111;1;117700;117700\nV-61136;Tienda en línea;AND-029;6;128100;768600\nV-61137;Tienda en línea;AND-012;1;294800;294800\nV-61138;Tiendas propias;AND-114;2;216800;433600\nV-61139;Tienda en línea;AND-087;5;70300;351500\nV-61140;Tienda en línea;AND-001;1;265200;265200\nV-61141;Tienda en línea;AND-089;2;195500;391000\nV-61142;Tiendas propias;AND-087;1;74000;74000\nV-61143;Tiendas propias;AND-096;2;195700;391400\nV-61144;Tienda en línea;AND-077;4;121400;485600\nV-61145;Tienda en línea;AND-098;1;221500;221500\nV-61146;Tienda en línea;AND-119;4;32500;130000\nV-61147;Tiendas propias;AND-072;5;69300;346500\nV-61148;Distribuidores;AND-088;6;149200;895200\nV-61149;Distribuidores;AND-092;2;140300;280600\nV-61150;Tiendas propias;AND-007;6;123900;743400\nV-61151;Tiendas propias;AND-094;5;183200;916000\nV-61152;Tiendas propias;AND-016;1;145800;145800\nV-61153;Tiendas propias;AND-024;1;431300;431300\nV-61154;Tienda en línea;AND-102;5;80000;400000\nV-61155;Tiendas propias;AND-088;4;181700;726800\nV-61156;Tiendas propias;AND-002;1;474900;474900\nV-61157;Distribuidores;AND-060;7;32000;224000\nV-61158;Distribuidores;AND-010;12;112100;1345200\nV-61159;Tiendas propias;AND-031;1;105200;105200\nV-61160;Tienda en línea;AND-075;2;102200;204400\nV-61161;Distribuidores;AND-014;6;156300;937800\nV-61162;Tienda en línea;AND-035;2;147400;294800\nV-61163;Tiendas propias;AND-103;2;48300;96600\nV-61164;Tienda en línea;AND-091;1;229600;229600\nV-61165;Tienda en línea;AND-076;2;63700;127400\nV-61166;Tiendas propias;AND-093;15;255000;3825000\nV-61167;Distribuidores;AND-087;5;60800;304000\nV-61168;Distribuidores;AND-039;9;67200;604800\nV-61169;Tienda en línea;AND-014;3;180700;542100\nV-61170;Tiendas propias;AND-099;19;60000;1140000\nV-61171;Tienda en línea;AND-028;3;92600;277800\nV-61172;Tiendas propias;AND-009;3;314300;942900\nV-61173;Tiendas propias;AND-020;5;90400;452000\nV-61174;Tienda en línea;AND-082;4;43600;174400\nV-61175;Tienda en línea;AND-061;3;39900;119700\nV-61176;Tiendas propias;AND-085;1;108300;108300\nV-61177;Tiendas propias;AND-065;2;67800;135600\nV-61178;Distribuidores;AND-062;3;52500;157500\nV-61179;Distribuidores;AND-021;4;94100;376400\nV-61180;Ventas a empresas;AND-071;14;251100;3515400\nV-61181;Tienda en línea;AND-022;5;242200;1211000\nV-61182;Tienda en línea;AND-010;1;129600;129600\nV-61183;Tiendas propias;AND-075;1;107600;107600\nV-61184;Tienda en línea;AND-072;3;65900;197700\nV-61185;Tienda en línea;AND-041;2;258500;517000\nV-61186;Ventas a empresas;AND-056;10;52100;521000\nV-61187;Tiendas propias;AND-023;1;325200;325200\nV-61188;Tiendas propias;AND-032;4;134100;536400\nV-61189;Tiendas propias;AND-117;4;399300;1597200\nV-61190;Ventas a empresas;AND-001;5;270800;1354000\nV-61191;Tienda en línea;AND-015;1;101400;101400\nV-61192;Tiendas propias;AND-120;4;24900;99600\nV-61193;Tienda en línea;AND-081;1;88100;88100\nV-61194;Distribuidores;AND-065;3;55700;167100\nV-61195;Tienda en línea;AND-006;2;428200;856400\nV-61196;Tiendas propias;AND-057;7;95900;671300\nV-61197;Tiendas propias;AND-047;1;137200;137200\nV-61198;Tienda en línea;AND-051;1;188100;188100\nV-61199;TIENDAS PROPIAS;AND-042;1;374300;374300\nV-61200;Tienda en línea;AND-093;1;242200;242200\nV-61201;Distribuidores;AND-110;4;138300;553200\nV-61202;Tienda en línea;AND-059;3;108900;326700\nV-61203;Tienda en línea;AND-092;4;162200;648800\nV-61204;Tiendas propias;AND-054;7;76400;534800\nV-61202;Tienda en línea;AND-059;3;108900;326700\nV-61205;Tiendas propias;AND-026;3;344700;1034100\nV-61206;Distribuidores;AND-029;9;110800;997200\nV-61207;Tienda en línea;AND-023;1;308900;308900\nV-61208;Distribuidores;AND-100;6;71100;426600\nV-61209;Tiendas propias;AND-038;3;53000;159000\nV-61210;Tienda en línea;AND-088;2;172600;345200\nV-61211;Tiendas propias;AND-014;2;190200;380400\nV-61212;Tiendas propias;AND-033;3;187900;563700\nV-61213;Distribuidores;AND-074;7;42200;295400\nV-61214;Distribuidores;AND-056;17;44200;751400\nV-61215;Tiendas propias;AND-101;5;45200;226000\nV-61216;Distribuidores;AND-064;12;37700;452400\nV-61217;Tienda en línea;AND-083;4;100000;400000\nV-61218;Tiendas propias;AND-028;2;97400;194800\nV-61219;Tiendas propias;AND-083;2;105200;210400\nV-61220;Tiendas propias;AND-019;3;110700;332100\nV-61221;Tienda en línea;AND-112;2;257800;515600\nV-61222;Tienda en línea;AND-034;1;81400;81400\nV-61223;Tiendas propias;AND-012;1;310400;310400\nV-61224;Tienda en línea;AND-038;2;50300;100600\nV-61225;Tiendas propias;AND-082;6;45900;275400\nV-61226;Distribuidores;AND-019;7;90900;636300\nV-61227;Tiendas propias;AND-059;5;114600;573000","bodega":"producto;unidades\nAND-001;7\nAND-002;1\nAND-005;8\nAND-006;13\nAND-007;6\nAND-009;3\nAND-010;13\nAND-012;2\nAND-013;15\nAND-014;11\nAND-015;1\nAND-016;2\nAND-017;2\nAND-019;10\nAND-020;9\nAND-021;8\nAND-022;10\nAND-023;2\nAND-024;2\nAND-025;9\nAND-026;4\nAND-027;8\nAND-028;5\nAND-029;24\nAND-031;1\nAND-032;6\nAND-033;8\nAND-034;1\nAND-035;13\nAND-036;5\nAND-037;7\nAND-038;5\nAND-039;27\nAND-040;12\nAND-041;3\nAND-042;1\nAND-044;10\nAND-046;2\nAND-047;10\nAND-048;1\nAND-049;7\nAND-051;3\nAND-052;1\nAND-053;3\nAND-054;17\nAND-055;9\nAND-056;38\nAND-057;48\nAND-058;1\nAND-059;11\nAND-060;17\nAND-061;9\nAND-062;33\nAND-063;14\nAND-064;18\nAND-065;5\nAND-067;15\nAND-068;3\nAND-070;3\nAND-071;22\nAND-072;15\nAND-073;19\nAND-074;16\nAND-075;3\nAND-076;9\nAND-077;16\nAND-078;9\nAND-079;2\nAND-080;7\nAND-081;9\nAND-082;14\nAND-083;9\nAND-084;2\nAND-085;2\nAND-086;3\nAND-087;11\nAND-088;12\nAND-089;2\nAND-091;4\nAND-092;10\nAND-093;16\nAND-094;12\nAND-096;3\nAND-097;7\nAND-098;1\nAND-099;31\nAND-100;22\nAND-101;8\nAND-102;34\nAND-103;6\nAND-104;17\nAND-105;16\nAND-106;3\nAND-108;3\nAND-109;8\nAND-110;10\nAND-111;10\nAND-112;14\nAND-113;1\nAND-114;2\nAND-115;2\nAND-117;4\nAND-118;9\nAND-119;12\nAND-120;7","finanzas":"canal;facturado\nTiendas propias;52648700\nTienda en línea;25126800\nDistribuidores;27584600\nVentas a empresas;11872400","falta":false,"dcto":0.22,"igual":72818625,"agotados":["AND-033","AND-116"],"sembrados":9},{"f":"2026-11-28","ventas":"documento;canal;producto;unidades;precio;total\nV-62001;Tienda en línea;AND-068;1;125200;125200\nV-62002;Tienda en línea;AND-083;3;100000;300000\nV-62003;Tiendas propias;AND-068;2;131700;263400\nV-62004;Tiendas propias;AND-079;1;95100;95100\nV-62005;Tienda en línea;AND-089;1;195500;195500\nV-62006;Tienda en línea;AND-120;4;23600;94400\nV-62007;Tiendas propias;AND-053;5;167600;838000\nV-62008;Tiendas propias;AND-101;8;45200;361600\nV-62009;Tienda en línea;AND-049;3;87400;262200\nV-62010;Tiendas propias;AND-074;2;51400;102800\nV-62011;Tienda en línea;AND-028;2;92600;185200\nV-62012;Tiendas propias;AND-006;1;450800;450800\nV-62013;Tiendas propias;AND-077;5;127800;639000\nV-62014;Tienda en línea;AND-119;3;32500;97500\nV-62013;Tiendas propias;AND-077;5;127800;639000\nV-62015;Tiendas propias;AND-063;4;37400;149600\nV-62016;Tiendas propias;AND-118;18;24900;448200\nV-62017;Tiendas propias;AND-039;13;81800;1063400\nV-62018;Tienda en línea;AND-037;1;63700;63700\nV-62019;Tiendas propias;AND-085;6;108300;649800\nV-62020;Tiendas propias;AND-038;3;53000;159000\nV-62021;Tienda en línea;AND-015;1;101400;101400\nV-62022;Tienda en línea;AND-057;4;91100;364400\nV-62023;Tiendas propias;AND-005;1;245600;245600\nV-62024;Tiendas propias;AND-014;4;190200;760800\nV-62025;Tiendas propias;AND-051;2;198000;396000\nV-62026;Tiendas propias;AND-045;1;136400;136400\nV-62027;Tiendas propias;AND-059;1;114600;114600\nV-62028;Tiendas propias;AND-115;5;396900;1984500\nV-62029;Tiendas propias;AND-102;5;84200;421000\nV-62030;Tiendas propias;AND-024;1;431300;431300\nV-62031;Tiendas propias;AND-106;4;71700;286800\nV-62032;Tiendas propias;AND-035;22;155100;3412200\nV-62033;Tienda en línea;AND-088;1;172600;172600\nV-62034;Tiendas propias;AND-028;8;97400;779200\nV-62035;Tiendas propias;AND-083;11;105200;1157200\nV-62036;Tiendas propias;AND-119;11;34200;376200\nV-62037;Tiendas propias;AND-120;18;24900;448200\nV-62038;Tienda en línea;AND-060;2;37000;74000\nV-62039;Tiendas propias;AND-078;3;42000;126000\nV-62040;Tienda en línea;AND-063;6;35500;213000\nV-62041;Tienda en línea;AND-046;1;201500;201500\nV-62042;Tienda en línea;AND-053;1;159200;159200\nV-62043;Tiendas propias;AND-080;2;42000;84000\nV-62044;Tiendas propias;AND-096;1;195700;195700\nV-62045;Tiendas propias;AND-113;2;398500;797000\nV-62046;Tienda en línea;AND-110;2;160000;320000\nV-62047;Tiendas propias;AND-032;10;134100;1341000\nV-62048;Tiendas propias;AND-073;8;114600;916800\nV-62049;Tiendas propias;AND-093;5;255000;1275000\nV-62050;Tiendas propias;AND-117;4;399300;1597200\nV-62051;Tienda en línea;AND-039;3;77700;233100\nV-62052;Tiendas propias;AND-025;1;286200;286200\nV-62053;Tienda en línea;AND-005;1;233300;233300\nV-62054;Tienda en Linea;AND-047;1;130300;130300\nV-62055;Tiendas propias;AND-111;5;117700;588500\nV-62056;Tiendas propias;AND-097;7;308000;2156000\nV-62057;Tienda en línea;AND-072;5;65900;329500\nV-62058;Tienda en línea;AND-024;1;409700;409700\nV-62059;Tienda en línea;AND-059;1;108900;108900\nV-62060;Tiendas propias;AND-011;1;224600;224600\nV-62061;Tiendas propias;AND-052;2;99800;199600\nV-62062;Tienda en línea;AND-035;2;147400;294800\nV-62063;Tienda en línea;AND-106;2;68100;136200\nV-62064;Tienda en línea;AND-033;1;178500;178500\nV-62065;Tiendas propias;AND-043;1;234700;234700\nV-62066;Tiendas propias;AND-061;16;42000;672000\nV-62067;Tiendas propias;AND-112;12;271400;3256800\nV-62068;Tiendas propias;AND-034;5;85700;428500\nV-62069;Tiendas propias;AND-103;8;48300;386400\nV-62070;Tienda en línea;AND-082;6;43600;261600\nV-62071;Tiendas propias;AND-065;1;67800;67800\nV-62072;Tiendas propias;AND-041;8;272100;2176800\nV-62073;Tiendas propias;AND-027;1;478800;478800\nV-62074;Tienda en línea;AND-084;2;172600;345200\nV-62075;Tienda en línea;AND-064;1;43600;43600\nV-62076;Tiendas propas;AND-108;5;180100;900500\nV-62077;Tienda en línea;AND-054;2;72500;145000\nV-62078;Tienda en línea;AND-016;1;138500;138500\nV-62079;Tienda en línea;AND-104;4;76200;304800\nV-62080;Tiendas propias;AND-067;13;49100;638300\nV-62081;Tienda en línea;AND-040;1;42200;42200\nV-62082;Tiendas propias;AND-104;8;80300;642400\nV-62083;Tiendas propias;AND-055;11;113800;1251800\nV-62084;Tiendas propias;AND-089;1;205800;205800\nV-62085;Tienda en línea;AND-032;1;127400;127400\nV-62086;Tiendas propias;AND-020;4;90400;361600\nV-62087;Tiendas propias;AND-054;16;76400;1222400\nV-62088;Tiendas propias;AND-110;6;168400;1010400\nV-62089;Tiendas propias;AND-013;3;76400;229200\nV-62090;Tienda en línea;AND-044;1;376400;376400\nV-62091;Tiendas propias;AND-049;2;92000;184000\nV-62092;Tiendas propias;AND-087;2;74000;148000\nV-62093;Tiendas propias;AND-100;11;86500;951500\nV-62094;Tiendas propias;AND-057;3;95900;287700\nV-62095;Tiendas propias;AND-105;22;63100;1388200\nV-62096;Tiendas propias;AND-019;1;110700;110700\nV-62097;Tiendas propias;AND-036;2;45200;90400\nV-62098;Tiendas propias;AND-029;20;134900;2698000\nV-62099;Tienda en línea;AND-112;1;257800;257800\nV-62100;Tiendas propias;AND-042;1;374300;374300\nV-62101;Tienda en línea;AND-061;1;39900;39900\nV-62102;Tiendas propias;AND-056;7;53700;375900\nV-62103;Tiendas propias;AND-007;4;123900;495600\nV-62104;Tienda en línea;AND-074;1;48800;48800\nV-62105;Tiendas propias;AND-099;16;60000;960000\nV-62106;Tienda en línea;AND-101;3;42900;128700\nV-62107;Tienda en línea;AND-108;1;171100;171100\nV-62108;Tienda en línea;AND-073;6;108900;653400\nV-62109;Tiendas propias;AND-081;2;92700;185400\nV-62110;Tiendas propias;AND-069;2;282300;564600\nV-62111;Tienda en línea;AND-078;1;39900;39900\nV-62112;Tienda en línea;AND-087;2;70300;140600\nV-62113;Tienda en línea;AND-041;1;258500;258500\nV-62114;Tienda en línea;AND-100;5;82200;411000\nV-62115;Tienda en línea;AND-062;10;60700;607000\nV-62116;Tienda en línea;AND-018;1;76200;76200\nV-62117;Tiendas propias;AND-033;5;187900;939500\nV-62118;Tiendas propias;AND-095;4;309600;1238400\nV-62119;Tiendas propias;AND-082;5;45900;229500\nV-62120;Tiendas propias;AND-064;7;45900;321300\nV-62121;Tiendas propias;AND109;7;107600;753200\nV-62122;Tienda en línea;AND-071;1;245900;245900\nV-62123;Tiendas propias;AND-017;3;116100;348300\nV-62124;Tienda en línea;AND-029;4;128100;512400\nV-62125;Tienda en línea;AND-034;1;81400;81400\nV-62126;Tiendas propias;AND-048;2;184000;368000\nV-62127;Tiendas propias;AND-094;5;183200;916000\nV-62128;Tienda en línea;AND-019;4;105100;420400\nV-62129;Tiendas propias;AND-003;3;610700;1832100\nV-62130;Tiendas propias;AND-092;3;170700;512100\nV-62131;Tiendas propias;AND-084;1;181700;181700\nV-62132;Tienda en línea;AND-105;3;59900;179700\nV-62133;Tienda en línea;AND-102;2;80000;160000\nV-62134;Tienda en línea;AND-022;1;242200;242200\nV-62135;Tienda en línea;AND-042;1;355600;355600\nV-62136;Tiendas propias;AND-037;5;67000;335000\nV-62137;Tienda en línea;AND-007;1;117700;117700\nV-62138;Tiendas propias;AND-009;2;314300;628600\nV-62139;Tiendas propias;AND-010;3;136400;409200\nV-62140;Tienda en línea;AND-043;1;223000;223000\nV-62141;Tiendas propias;AND-016;1;145800;145800\nV-62142;Tienda en línea;AND-020;1;85900;85900\nV-62143;Tienda en línea;AND-085;1;102900;102900\nV-62144;Tiendas propias;AND-060;10;38900;389000\nV-62145;Tienda en línea;AND-118;1;23600;23600\nV-62146;Tienda en línea;AND-012;4;294800;1179200\nV-62147;Tienda en línea;AND-099;3;57000;171000\nV-62148;Tienda en línea;AND-103;6;45900;275400\nV-62149;Tiendas propias;AND-071;6;258900;1553400\nV-62150;Tiendas propias;AND-075;5;107600;538000\nV-62151;Tiendas propias;AND-072;7;69300;485100\nV-62152;Tienda en línea;AND-077;3;121400;364200\nV-62153;Tiendas propias;AND-050;1;116900;116900\nV-62154;Tiendas propias;AND-062;14;63900;894600\nV-62155;Tiendas propias;AND-088;4;181700;726800\nV-62156;Tiendas propias;AND-022;11;255000;2805000\nV-62157;Tienda en línea;AND-023;1;308900;308900\nV-62158;Tiendas propias;AND-040;14;44400;621600\nV-62159;Tienda en línea;AND-092;2;162200;324400\nV-62160;Tienda en línea;AND-076;1;63700;63700\nV-62161;Tiendas propias;AND-114;1;216800;216800","bodega":"producto;unidades\nAND-003;3\nAND-005;2\nAND-006;1\nAND-007;5\nAND-009;2\nAND-010;3\nAND-011;1\nAND-012;4\nAND-013;3\nAND-014;4\nAND-015;1\nAND-016;2\nAND-017;3\nAND-018;1\nAND-019;5\nAND-020;5\nAND-022;12\nAND-023;1\nAND-024;2\nAND-025;1\nAND-027;1\nAND-028;10\nAND-029;24\nAND-032;11\nAND-033;6\nAND-034;6\nAND-035;24\nAND-036;2\nAND-037;6\nAND-038;3\nAND-039;16\nAND-040;15\nAND-041;9\nAND-042;2\nAND-043;2\nAND-044;1\nAND-045;1\nAND-046;1\nAND-047;1\nAND-048;2\nAND-049;5\nAND-050;1\nAND-051;2\nAND-052;2\nAND-053;6\nAND-054;18\nAND-055;11\nAND-056;7\nAND-057;7\nAND-059;2\nAND-060;12\nAND-061;17\nAND-062;24\nAND-063;10\nAND-064;8\nAND-065;1\nAND-067;13\nAND-068;3\nAND-069;2\nAND-071;7\nAND-072;12\nAND-073;14\nAND-074;3\nAND-075;5\nAND-076;1\nAND-077;8\nAND-078;4\nAND-079;1\nAND-080;2\nAND-081;2\nAND-082;11\nAND-083;14\nAND-084;3\nAND-085;7\nAND-087;4\nAND-088;5\nAND-089;2\nAND-092;5\nAND-093;5\nAND-094;5\nAND-095;4\nAND-096;1\nAND-097;7\nAND-099;19\nAND-100;16\nAND-101;11\nAND-102;7\nAND-103;14\nAND-104;12\nAND-105;25\nAND-106;6\nAND-108;6\nAND-109;7\nAND-110;8\nAND-111;5\nAND-112;13\nAND-113;2\nAND-114;1\nAND-115;5\nAND-117;4\nAND-118;19\nAND-119;14\nAND-120;22","finanzas":"canal;facturado\nTiendas propias;66442700\nTienda en línea;15039200\nDistribuidores;0\nVentas a empresas;0","falta":true,"dcto":0.22,"igual":63579937,"agotados":["AND-099","AND-116"],"sembrados":4},{"f":"2026-11-30","ventas":"documento;canal;producto;unidades;precio;total\nV-64001;Ventas a empresas;AND-062;7;62000;434000\nV-64002;Distribuidores;AND-006;7;370300;2592100\nV-64003;Distribuidores;AND-085;4;89000;356000\nV-64004;Tiendas propias;AND-021;2;114600;229200\nV-64005;Tiendas propias;AND-110;3;168400;505200\nV-64006;Tiendas propias;AND-088;1;181700;181700\nV-64007;Tienda en línea;AND-093;2;242200;484400\nV-64008;Distribuidores;AND-056;7;44200;309400\nV-64009;Tiendas propias;AND-057;3;95900;287700\nV-64010;Tienda en línea;AND-059;5;108900;544500\nV-64011;Distribuidores;AND-001;12;229300;2751600\nV-64012;Tiendas propias;AND-035;2;155100;310200\nV-64013;Tiendas propias;AND-006;1;450800;450800\nV-64014;Distribuidores;AND-035;1;127500;127500\nV-64015;Tiendas propias;AND-085;2;108300;216600\nV-64016;Tiendas propias;AND-014;1;190200;190200\nV-64017;Distribuidores;AND-022;5;209500;1047500\nV-64018;Tienda en línea;AND-039;6;77700;466200\nV-64019;Tienda en línea;AND-080;2;39900;79800\nV-64020;Tiendas propia;AND-050;1;116900;116900\nV-64021;Tiendas propias;AND-086;2;177800;355600\nV-64022;Tienda en línea;AND-049;2;87400;174800\nV-64023;Tiendas propias;AND-032;1;134100;134100\nV-64024;Distribuidores;AND-023;9;267100;2403900\nV-64025;Tiendas propias;AND-097;1;308000;308000\nV-64026;Tiendas propias;AND-033;1;187900;187900\nV-64027;Tienda en línea;AND-102;3;80000;240000\nV-64028;Tienda en línea;AND-113;1;378600;378600\nV-64029;Tienda en línea;AND-120;2;23600;47200\nV-64030;Tiendas propias;AND-025;1;286200;286200\nV-64031;Tiendas propias;AND-103;1;48300;48300\nV-64032;Tiendas propias;AND-019;1;110700;110700\nV-64033;Distribuidores;AND-081;4;76200;304800\nV-64034;Tiendas propias;AND-064;1;45900;45900\nV-64035;Distribuidores;AND-068;5;108200;541000\nV-64036;Tiendas propias;AND-051;1;198000;198000\nV-64037;Tienda en línea;AND-001;1;265200;265200\nV-64038;Distribuidores;AND-094;10;150500;1505000\nV-64039;Tiendas propias;AND-037;2;67000;134000\nV-64040;Tiendas propias;AND-080;1;42000;42000\nV-64041;Distribuidores;AND-027;3;393400;1180200\nV-64042;Distribuidores;AND-119;14;28100;393400\nV-64043;Tienda en línea;AND-016;2;138500;277000\nV-64044;Distribuidores;AND-057;18;78800;1418400\nV-64045;Tiendas propias;AND-078;5;42000;210000\nV-64046;Tienda en línea;AND-037;5;63700;318500\nV-64047;Tiendas propias;AND-058;1;67800;67800\nV-64048;Tiendas propias;AND-077;3;127800;383400\nV-64049;Distribuidores;AND-113;1;327400;327400\nV-64050;Distribuidores;AND-070;5;123000;615000\nV-64051;Tiendas propias;AND-056;5;53700;268500\nV-64052;Tienda en línea;AND-094;5;174100;870500\nV-64053;Tiendas propias;AND-102;9;84200;757800\nV-64054;Tienda en línea;AND-052;2;94800;189600\nV-64055;Tienda en línea;AND-075;2;102200;204400\nV-64056;Tienda en línea;AND-119;8;32500;260000\nV-64057;Tienda en línea;AND-078;2;39900;79800\nV-64058;Tienda en línea;AND-112;1;257800;257800\nV-64059;Distribuidores;AND-788;7;149200;1044400\nV-64060;Tienda en línea;AND-009;1;298500;298500\nV-64061;Tiendas propias;AND-083;6;105200;631200\nV-64062;Tiendas propias;AND-060;1;38900;38900\nV-64063;Tienda en línea;AND-100;8;82200;657600\nV-64064;Tiendas propias;AND-040;6;44400;266400\nV-64065;Tienda en línea;AND-022;2;242200;484400\nV-64066;Tiendas propias;AND-027;1;478800;478800\nV-64067;Tiendas propias;AND-054;3;76400;229200\nV-64068;Tienda en línea;AND-096;2;185900;371800\nV-64069;Distribuidores;AND-014;2;156300;312600\nV-64070;Tiendas propias;AND-022;5;255000;1275000\nV-64071;Tiendas propias;AND-075;3;107600;322800\nV-64072;Tienda en línea;AND-092;4;162200;648800\nV-64073;Tiendas propias;AND-112;1;271400;271400\nV-64074;Tienda en línea;AND-105;3;59900;179700\nV-64075;Tiendas propias;AND-062;2;63900;127800\nV-64076;Tienda en línea;AND-026;3;327400;982200\nV-64077;Ventas a empresas;AND-013;6;74100;444600\nV-64078;Tienda en línea;AND-054;6;72500;435000\nV-64079;Distribuidores;AND-041;5;223600;1118000\nV-64080;Tiendas propias;AND-120;11;24900;273900\nV-64081;Tiendas propias;AND-007;1;123900;123900\nV-64082;Ventas a empresas;AND-082;8;44600;356800\nV-64083;Distribuidores;AND-064;3;37700;113100\nV-64084;Tienda en línea;AND-081;1;88100;88100\nV-64085;Tienda en línea;AND-106;3;68100;204300\nV-64086;Distribuidores;AND-060;17;32000;544000\nV-64087;Tiendas propias;AND-024;2;431300;862600\nV-64088;Tienda en línea;AND-056;1;51100;51100\nV-64089;Tiendas propias;AND-093;3;255000;765000\nV-64090;Tiendas propias;AND-095;1;309600;309600\nV-64091;Tienda en línea;AND-055;1;108100;108100\nV-64089;Tiendas propias;AND-093;3;255000;765000\nV-64092;Tiendas propias;AND-118;10;24900;249000\nV-64093;Tiendas propias;AND-092;2;170700;341400\nV-64094;Distribuidores;AND-101;6;37100;222600\nV-64095;Tiendas propias;AND-039;4;81800;327200\nV-64096;Tienda en línea;AND-104;5;76200;381000\nV-64097;Distribuidores;AND-019;6;90900;545400\nV-64098;Tiendas propias;AND-029;10;134900;1349000\nV-64099;Distribuidores;AND-039;5;67200;336000\nV-64100;Tienda en línea;AND-035;4;147400;589600\nV-64101;Distribuidores;AND-074;6;42200;253200\nV-64102;Tienda en línea;AND-108;1;171100;171100\nV-64103;Distribuidores;AND-042;7;307500;2152500\nV-64104;Tienda en línea;AND-077;4;121400;485600\nV-64105;Distribuidores;AND-029;9;110800;997200\nV-64106;Tienda en línea;AND-005;2;233300;466600\nV-64107;Tiendas propias;AND-045;1;136400;136400\nV-64108;Tiendas propias;AND-115;1;396900;396900\nV-64109;Tienda en línea;AND-109;1;102200;102200\nV-64110;Tienda en línea;AND-114;2;205900;411800\nV-64111;Tienda en línea;AND-051;1;188100;188100\nV-64112;Venta a empresas;AND-056;6;52100;312600\nV-64113;Tienda en línea;AND-117;1;379300;379300\nV-64114;Distribuidores;AND-067;2;40300;80600\nV-64115;Tienda en línea;AND-006;2;428200;856400\nV-64116;Tiendas propias;AND-013;3;76400;229200\nV-64117;Ventas a empresas;AND-055;12;110400;1324800\nV-64118;Tienda en línea;AND-118;1;23600;23600\nV-64119;Distribuidores;AND-102;7;69100;483700\nV-64120;Tiendas propias;AND-100;3;86500;259500\nV-64121;Tienda en línea;AND-027;1;454900;454900\nV-64122;Distribuidores;AND-105;7;51800;362600\nV-64123;Tienda en línea;AND-065;1;64400;64400\nV-64124;Ventas a empresas;AND-074;23;49900;1147700\nV-64125;Ventas a empresas;AND-119;9;33200;298800\nV-64126;Tiendas propias;AND-001;2;279200;558400\nV-64127;Tiendas propias;AND-016;1;145800;145800\nV-64128;Tienda en línea;AND-040;2;42200;84400\nV-64129;Tienda en línea;AND-071;4;245900;983600\nV-64130;Tienda en línea;AND-033;4;178500;714000\nV-64131;Tienda en línea;AND-017;2;110300;220600\nV-64132;Ventas a empresas;AND-083;9;102100;198900\nV-64133;Tienda en línea;AND-111;1;111800;111800\nV-64134;Distribuidores;AND-005;4;201800;807200\nV-64135;Tiendas propias;AND-059;5;114600;573000\nV-64136;Tienda en linea;AND-029;11;128100;1409100\nV-64137;Tiendas propias;AND-074;2;51400;102800\nV-64138;Tienda en línea;AND-079;4;90300;361200\nV-64139;Tiendas propias;AND-041;1;272100;272100\nV-64140;Ventas a empresas;AND-029;20;130800;2616000\nV-64141;Tienda en línea;AND-061;2;39900;79800\nV-64142;Distribuidores;AND-012;9;255000;2295000\nV-64143;Distribuidores;AND-077;9;105000;945000\nV-64144;Tiendas propias;AND-073;4;114600;458400\nV-64145;Tiendas propias;AND-055;1;113800;113800\nV-64146;Tiendas propias;AND-111;3;117700;353100\nV-64147;Tienda en línea;AND-072;1;65900;65900\nV-64148;Tienda en línea;AND-073;10;108900;1089000\nV-64149;Tienda en línea;AND-076;2;63700;127400\nV-64150;Tienda en línea;AND-031;4;100000;400000\nV-64151;Tienda en línea;AND-028;3;92600;277800\nV-64152;Tienda en línea;AND-013;1;72500;72500\nV-64153;Tienda en línea;AND-015;2;101400;202800\nV-64154;Tiendas propias;AND-052;1;99800;99800\nV-64155;Distribuidores;AND-061;9;34500;310500\nV-64156;Tienda en línea;AND-082;1;43600;43600\nV-64157;Tienda en línea;AND-086;3;168900;506700\nV-64158;Tienda en línea;AND-018;1;76200;76200\nV-64159;Tiendas propias;AND-101;16;45200;723200\nV-64160;Tienda en línea;AND-057;5;91100;455500\nV-64161;Distribuidores;AND-090;5;321600;1608000\nV-64162;Tienda en línea;AND-064;3;43600;130800\nV-64163;Tienda en línea;AND-062;9;60700;546300\nV-64164;Distribuidores;AND-083;14;86400;1209600\nV-64165;Tienda en línea;AND-023;1;308900;308900\nV-64166;Ventas a empresas;AND-065;8;65700;525600\nV-64165;Tienda en línea;AND-023;1;308900;308900\nV-64167;Tiendas propias;AND-071;1;258900;258900\nV-64168;Tienda en línea;AND-019;4;105100;420400\nV-64169;Tiendas propias;AND-065;3;67800;203400\nV-64170;Distribuidores;AND-054;9;62700;564300\nV-64171;Tienda en línea;AND-083;5;100000;500000\nV-64172;Tiendas propias;AND-104;4;80300;321200\nV-64173;Tiendas propias;AND-081;1;92700;92700\nV-64174;Tienda en línea;AND-032;2;127400;254800\nV-64175;Tienda en línea;AND-101;3;42900;128700\nV-64176;Distribuidores;AND-033;4;154400;617600\nV-64177;Tienda en línea;AND-041;3;258500;775500\nV-64178;Tiendas propias;AND-048;1;184000;184000\nV-64179;Tiendas propias;AND-108;3;180100;540300\nV-64180;Tiendas propias;AND-031;3;105200;315600\nV-64181;Distribuidores;AND-118;7;20400;142800\nV-64182;Tiendas propias;AND-069;1;282300;282300\nV-64183;Tiendas propias;AND-053;1;167600;167600\nV-64184;Tienda en línea;AND-007;1;117700;117700\nV-64185;Tiendas propias;AND-005;1;245600;245600\nV-64186;Tiendas propias;AND-094;7;183200;1282400\nV-64187;Tienda en línea;AND-036;1;42900;42900\nV-64188;Distribuidores;AND-010;3;112100;336300\nV-64189;Tiendas propias;AND-044;1;396200;396200\nV-64190;Tienda en línea;AND-063;3;35500;106500\nV-64191;Distribuidores;AND-073;5;94100;470500\nV-64192;Tienda en línea;AND-085;2;102900;205800\nV-64193;Tiendas propias;AND-119;1;34200;34200\nV-64194;Distribuidores;AND-048;3;151200;453600\nV-64195;Tiendas propias;AND-023;2;325200;650400\nV-64196;Distribuidores;AND-100;3;71100;213300\nV-64197;Tiendas propias;AND-076;1;67000;67000\nV-64198;Tienda en línea;AND-025;3;271900;815700\nV-64199;Tienda en línea;AND-042;2;355600;711200\nV-64200;Ventas a empresas;AND-034;5;83100;415500\nV-64201;Tiendas propias;AND-082;3;45900;137700\nV-64202;Tiendas propias;AND-105;9;63100;567900\nV-64203;Tiendas propias;AND-114;1;216800;216800\nV-64204;Tienda en línea;AND-087;3;70300;210900\nV-64205;Ventas a empresas;AND-006;7;437200;3060400\nV-64206;Tienda en línea;AND-058;1;64400;64400\nV-64207;Distribuidores;AND-093;12;209500;2514000\nV-64208;Tiendas propias;AND-067;6;49100;294600\nV-64209;Tiendas propias;AND-061;3;42000;126000\nV-64210;Tiendas propias;AND-020;1;90400;90400\nV-64211;Ventas a empresas;AND-120;8;24100;192800\nV-64212;Tiendas propias;AND-003;1;6107000;6107000\nV-64213;Tienda en línea;AND-048;1;174800;174800\nV-64214;Distribuidores;AND-062;16;52500;840000\nV-64215;Distribuidores;AND-079;3;78100;234300\nV-64216;Tienda en línea;AND-024;1;409700;409700\nV-64217;Tienda en línea;AND-110;1;160000;160000\nV-64218;Tienda en línea;AND-067;4;46600;186400\nV-64219;Tienda en línea;AND-088;2;172600;345200\nV-64220;Tiendas propias;AND-042;2;374300;748600\nV-64221;Tienda en línea;AND-060;7;37000;259000","bodega":"producto;unidades\nAND-001;15\nAND-003;1\nAND-005;7\nAND-006;17\nAND-007;2\nAND-009;1\nAND-010;3\nAND-012;9\nAND-013;10\nAND-014;3\nAND-015;2\nAND-016;3\nAND-017;2\nAND-018;1\nAND-019;11\nAND-020;1\nAND-021;2\nAND-022;10\nAND-023;12\nAND-024;3\nAND-025;4\nAND-026;3\nAND-027;5\nAND-028;3\nAND-029;50\nAND-031;7\nAND-032;3\nAND-033;9\nAND-034;5\nAND-035;7\nAND-036;1\nAND-037;7\nAND-039;15\nAND-040;8\nAND-041;9\nAND-042;11\nAND-044;1\nAND-045;1\nAND-048;5\nAND-049;2\nAND-050;1\nAND-051;2\nAND-052;3\nAND-053;1\nAND-054;18\nAND-055;14\nAND-056;19\nAND-057;26\nAND-058;2\nAND-059;10\nAND-060;25\nAND-061;14\nAND-062;34\nAND-063;3\nAND-064;7\nAND-065;12\nAND-067;12\nAND-068;5\nAND-069;1\nAND-070;5\nAND-071;5\nAND-072;1\nAND-073;19\nAND-074;31\nAND-075;5\nAND-076;3\nAND-077;16\nAND-078;7\nAND-079;7\nAND-080;3\nAND-081;6\nAND-082;12\nAND-083;34\nAND-085;8\nAND-086;5\nAND-087;3\nAND-088;10\nAND-090;5\nAND-092;6\nAND-093;17\nAND-094;22\nAND-095;1\nAND-096;2\nAND-097;1\nAND-100;14\nAND-101;25\nAND-102;19\nAND-103;1\nAND-104;9\nAND-105;19\nAND-106;3\nAND-108;4\nAND-109;1\nAND-110;4\nAND-111;4\nAND-112;2\nAND-113;2\nAND-114;3\nAND-115;1\nAND-117;1\nAND-118;18\nAND-119;32\nAND-120;21","finanzas":"canal;facturado\nTiendas propias;26526700\nTienda en línea;27873300\nDistribuidores;38001100\nVentas a empresas;12048500","falta":false,"dcto":0.22,"igual":64211137,"agotados":["AND-063","AND-099","AND-110","AND-116"],"sembrados":10}]}, ACT = [["Apurar los pedidos atrasados de los proveedores","Chase late supplier orders","Compras","2026-12-02",40,1],["Pedido de ropa térmica para enero","Thermal clothing order for January","Compras","2026-12-04",0,0],["Negociar plazos con los proveedores importados","Negotiate lead times with overseas suppliers","Compras","2026-12-11",25,1],["Conteo físico de la línea Cocinar","Physical count of the Cook line","Bodega y despachos","2026-11-28",80,1],["Reacomodar los estantes de temporada","Rearrange the seasonal shelves","Bodega y despachos","2026-12-03",50,1],["Vitrina de diciembre","December window display","Tiendas","2026-11-27",100,3],["Turnos de fin de año","Year-end shifts","Tiendas","2026-12-04",60,1],["Capacitación sobre la línea Iluminar","Training on the Light line","Tiendas","2026-12-09",0,0],["Fotos nuevas de los morrales","New backpack photos","Tienda en línea","2026-12-02",70,1],["Resultado del Viernes de descuentos","Black Friday results","Tienda en línea","2026-12-03",0,0],["Campaña de diciembre","December campaign","Mercadeo","2026-12-05",65,1],["Correo a clientes que dejaron de comprar","Email to customers who stopped buying","Mercadeo","2026-12-10",10,1],["Cotización para una empresa de turismo","Quote for a travel company","Ventas a empresas","2026-11-30",90,2],["Renovar los contratos anuales","Renew the annual contracts","Ventas a empresas","2026-12-15",30,1],["Presupuesto de 2027, segunda versión","2027 budget, second version","Finanzas","2026-12-07",75,1],["Cierre contable de noviembre","November accounting close","Finanzas","2026-12-04",20,1],["Lista de precios de 2027","2027 price list","Finanzas","2026-12-18",0,0],["Guía para cambios de talla","Guide for size exchanges","Servicio al cliente","2026-11-26",100,3],["Responder casos por falta de producto","Answer out-of-stock cases","Servicio al cliente","2026-12-02",45,2],["Permisos de acceso a los reportes","Access permissions for reports","Tecnología","2026-11-27",55,1]], HOY = '2026-12-01';
+  var E = { i: 2, est: DB.dias.map(function () { return { ventas: null, bodega: false, dec: {} }; }), hist: DB.dias.map(function () { return []; }), R: null, paso: 5, area: '', estado: '', act: ACT.map(function (a) { return a[5]; }), extra: {} };
+  var AREAS = { 'Compras': 'Purchasing', 'Bodega y despachos': 'Warehouse', 'Tiendas': 'Stores', 'Tienda en línea': 'Online store', 'Mercadeo': 'Marketing', 'Ventas a empresas': 'Corporate sales', 'Finanzas': 'Finance', 'Servicio al cliente': 'Customer service', 'Tecnología': 'IT', 'Datos': 'Data' };
+  var T = {
+    es: { m: 'ene feb mar abr may jun jul ago sep oct nov dic'.split(' '), ds: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], ag: ['Datos', 'Concordancia', 'Tableros', 'Resúmenes', 'Inconsistencias'], per: 'Persona',
+      st: { listo: 'Listo', espera: 'Espera una decisión', falta: 'Falta un archivo', parado: 'Detenido', nocorre: 'No corre todavía', nota: 'Publicado con nota', borrador: 'Borrador listo', nada: 'Sin novedades', turno: 'Espera su turno', corriendo: 'Trabajando' }, pub: 'Publicado',
+      a1: function (n, a, p) { return 'Revisó ' + n + ' filas. ' + (a ? 'Corrigió ' + a + ' por su cuenta' : 'No tuvo que corregir ninguna') + (p ? ' y dejó ' + p + (p === 1 ? ' propuesta' : ' propuestas') + ' para una persona.' : '.'); },
+      a2: { falta: 'El archivo de Bodega no llegó. Sin él no se puede comparar, así que el proceso se detiene.', ok: function (p, c) { return 'Las unidades de ' + p + ' productos coinciden con Bodega y el valor de ' + c + ' canales coincide con Finanzas.'; }, dif: function (n) { return 'Encontró ' + n + (n === 1 ? ' diferencia' : ' diferencias') + ' con los otros reportes.'; }, sup: ' La comparación supone aprobadas las propuestas pendientes.' },
+      a3: { si: function (f) { return 'El tablero quedó actualizado con el ' + f + '.'; }, nota: function (n) { return 'El tablero se actualizó con ' + n + (n === 1 ? ' nota visible.' : ' notas visibles.'); }, no: function (f) { return 'El tablero sigue con los datos del ' + f + '. No publica cifras sin revisar.'; } }, a4: { si: 'Escribió el resumen del día con las cifras publicadas.', no: 'Escribe el resumen cuando el tablero esté publicado.' }, a5: { si: function (n) { return 'Agrupó los errores en ' + n + (n === 1 ? ' causa' : ' causas') + ' y dejó un borrador para Tecnología. No lo envía.'; }, no: 'No hay errores que reportar.' },
+      z: { ok: function (d) { return 'El cierre del ' + d + ' se publicó sin ayuda: todo lo que llegó mal tenía una única corrección posible.'; }, okd: function (d) { return 'El cierre del ' + d + ' quedó publicado con tus decisiones.'; }, okb: function (d) { return 'El archivo llegó, todo coincidió y el cierre del ' + d + ' quedó publicado.'; }, pen: function (n) { return n === 1 ? 'Falta una decisión para publicar este cierre.' : 'Faltan ' + n + ' decisiones para publicar este cierre.'; }, falta: 'El proceso se detuvo: falta el archivo de Bodega.', parado: 'El cierre no se publica: una diferencia quedó marcada para revisar.', vacio: 'El archivo no tiene filas que se puedan leer.', corre: 'Los agentes están trabajando.' }, ir: 'Ir a las decisiones', cargar: 'Cargar el archivo de Bodega',
+      tit: { precio: 'Precio fuera de lo normal', total: 'El total no cuadra', inexistente: 'Código que no existe', canalno: 'Canal que no se reconoce', ilegible: 'Fila que no se puede leer', bodega: 'Bodega no coincide', bodegas: 'Bodega no coincide en varios productos', finanzas: 'Finanzas no coincide', repetida: 'Fila repetida', canal: 'Canal mal escrito', codigo: 'Código mal escrito', archivo: 'Archivo que no llegó' },
+      q: { precio: function (o) { return 'El documento ' + o.doc + ' registra «' + o.p + '» a ' + o.a + '. El precio vigente en ese canal es ' + o.e + (o.v === 10 ? ': parece un cero de más.' : '.'); }, total: function (o) { return 'En el documento ' + o.doc + ', ' + o.u + ' unidades a ' + o.pr + ' son ' + o.d + ', y el archivo dice ' + o.a + '.'; }, inexistente: function (o) { return 'El documento ' + o.doc + ' usa el código «' + o.a + '», que no está en la lista de productos.' + (o.d ? ' Bodega despachó ' + o.u + ' unidades de más de «' + o.p + '», que tiene el mismo precio.' : ' No hay pistas para saber cuál es.'); }, canalno: function (o) { return 'El documento ' + o.doc + ' viene con el canal «' + o.a + '».'; }, ilegible: function (o) { return 'A la fila ' + o.n + ' le falta un dato o trae una cifra que no se entiende.'; }, bodega: function (o) { return '«' + o.p + '»: se vendieron ' + o.x + ' unidades y Bodega despachó ' + o.y + '.'; }, bodegas: function (o) { return 'Las unidades no coinciden en ' + o.c + ' productos.'; }, finanzas: function (o) { return o.can + ': las ventas suman ' + o.x + ' y Finanzas facturó ' + o.y + '. La diferencia es ' + o.d + (o.doc ? ', igual al documento ' + o.doc + ', que parece no estar facturado.' : '.'); } },
+      pr: { precio: 'Cambiar el precio a ', total: 'Cambiar el total a ', inexistente: 'Usar el código ', fuera: 'Dejar la fila fuera del total', cuadra: 'Con las correcciones propuestas, el resto coincide con Bodega y Finanzas.' }, si: 'Aprobar', no: 'Dejar como llegó', nota: 'Publicar con nota', parar: 'No publicar', des: 'Deshacer', dec: { si: 'Aprobado', no: 'Se dejó como llegó', nota: 'Se publica con nota', parar: 'No se publica' }, propone: 'Propuesta', nadad: 'Este cierre no necesita decisiones.', nadaf: 'Todavía no hay nada que decidir: primero debe llegar el archivo de Bodega.',
+      kt: ['Venta del día', 'Venta de noviembre', 'Del presupuesto del mes', 'Habría dicho el tablero sin revisión'], dia: function (a, b) { return 'Venta del ' + a + (b ? ', ' + b : ''); }, vs: function (x, d) { return (x >= 0 ? pc(x) + ' más' : pc(-x) + ' menos') + ' que un ' + d + ' normal'; }, gt: 'Venta diaria de noviembre', can: 'Canal', dd: 'Día', mes: 'Mes', pre: 'Presupuesto', cum: 'Cumple', tot: 'Total', hasta: function (f) { return 'Con datos hasta el ' + f; }, notas: 'Notas del cierre', vieja: 'El tablero no se ha actualizado: muestra el último cierre publicado.',
+      res: function (o) { return 'Cierre del ' + o.f + '\n\nSe vendieron ' + o.v + ', ' + o.c + '. ' + o.can + ' aportó ' + o.pcan + ' y la línea ' + o.lin + ' fue la de mayor venta. El producto que más vendió fue «' + o.top + '», con ' + o.tv + '.\n\nNoviembre va en ' + o.mes + ', ' + o.pp + ' del presupuesto, con ' + o.pd + ' de los días del mes.' + (o.ag ? '\n\n' + o.ag + ' productos cerraron sin inventario: ' + o.al + '.' : '') + (o.no.length ? '\n\nPor aclarar: ' + o.no.join(' ') : ''); }, resno: 'El resumen aparece cuando el cierre se publica.', y: ' y ',
+      cor: function (f, l) { return 'Para: Jefatura de tecnología\nAsunto: errores en los archivos del ' + f + '\n\nEstos errores llegaron en los archivos del cierre:\n\n' + l + '\n\nYa se corrigieron o se están decidiendo en el centro de mando. Para que no se repitan, conviene revisarlos en el origen.'; }, corno: 'No hay errores que reportar.', cau: { archivo: 'El archivo de Bodega no llegó a tiempo. Un aviso automático lo haría visible antes.', repetida: 'La exportación repite documentos. Hace falta un control de documento único.', canal: 'El canal se escribe a mano. Una lista cerrada lo evita.', codigo: 'El código se acepta con distintos formatos. Conviene validarlo al registrar.', precio: 'Se registró un precio muy lejos del vigente. Un límite por producto lo evita.', total: 'El total se puede escribir a mano. Debería calcularse.', inexistente: 'El sistema acepta códigos que no existen.', canalno: 'El sistema acepta canales que no existen.', ilegible: 'El sistema acepta filas incompletas.', bodega: 'Hay diferencias entre lo vendido y lo despachado.', finanzas: 'Hay ventas registradas sin factura.' }, copiar: 'Copiar', copiado: 'Copiado',
+      ea: ['Por hacer', 'En curso', 'En espera', 'Hecha'], ka: ['Actividades abiertas', 'Vencidas', 'Vencen esta semana', 'Terminadas'], tarea: 'Actividad', area: 'Área', fecha: 'Fecha', av: 'Avance', est: 'Estado', todas: 'Todas las áreas', todos: 'Todos los estados', cierre: function (f) { return 'Cierre de ventas del ' + f; }, acl: { bodega: 'Aclarar la diferencia de despacho de «', finanzas: 'Aclarar la factura del documento ', otra: 'Aclarar una diferencia con ' }, venc: 'Vencida', sinact: 'Ninguna actividad con estos filtros.', estde: 'Estado de ',
+      rg: ['N.º', 'Quién', 'Qué hizo', 'Antes', 'Después'], r: { lee: function (n) { return 'Leyó ' + n + ' filas del archivo de ventas'; }, fuera: 'fuera del total', prop: 'Propuso una corrección: ', falta: 'Detuvo el proceso: falta el archivo de Bodega', ok: 'Comparó con Bodega y Finanzas: todo coincide', dif: 'Encontró una diferencia: ', pub: 'Actualizó el tablero', pubn: 'Actualizó el tablero con notas', res: 'Escribió el resumen del día', bor: 'Dejó un borrador para Tecnología', carga: 'Cargó el archivo de Bodega', edit: 'Cambió el archivo de ventas', orig: 'Volvió al archivo original', deshizo: 'Deshizo la decisión: ' }, unid: function (n) { return n + ' unidades'; }, arch: 'registro-cierre',
+      ed: { ok: 'Los agentes leyeron tu versión del archivo.', or: 'Se usa el archivo original.' }, ver: function (a, b) { return 'Los archivos de los tres días traen ' + a + ' errores puestos a propósito. Los agentes encontraron ' + b + ' y no marcaron ninguna fila buena.'; }, sint: 'Datos sintéticos', tuyo: 'Archivo cambiado por ti' },
+    en: { m: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), ds: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], ag: ['Data', 'Reconciliation', 'Dashboards', 'Summaries', 'Inconsistencies'], per: 'Person',
+      st: { listo: 'Done', espera: 'Waiting for a decision', falta: 'Missing file', parado: 'Stopped', nocorre: 'Not running yet', nota: 'Published with a note', borrador: 'Draft ready', nada: 'Nothing to report', turno: 'Waiting its turn', corriendo: 'Working' }, pub: 'Published',
+      a1: function (n, a, p) { return 'Checked ' + n + ' rows. ' + (a ? 'Fixed ' + a + ' on its own' : 'Nothing needed fixing') + (p ? ' and left ' + p + (p === 1 ? ' proposal' : ' proposals') + ' for a person.' : '.'); },
+      a2: { falta: 'The warehouse file did not arrive. Without it there is nothing to compare against, so the process stops.', ok: function (p, c) { return 'Units match the warehouse for ' + p + ' products, and value matches Finance for ' + c + ' channels.'; }, dif: function (n) { return 'Found ' + n + (n === 1 ? ' difference' : ' differences') + ' with the other reports.'; }, sup: ' The comparison assumes pending proposals are approved.' },
+      a3: { si: function (f) { return 'The dashboard now includes ' + f + '.'; }, nota: function (n) { return 'The dashboard was updated with ' + n + (n === 1 ? ' visible note.' : ' visible notes.'); }, no: function (f) { return 'The dashboard still shows data as of ' + f + '. It does not publish unchecked figures.'; } }, a4: { si: 'Wrote the summary of the day from the published figures.', no: 'Writes the summary once the dashboard is published.' }, a5: { si: function (n) { return 'Grouped the errors into ' + n + (n === 1 ? ' cause' : ' causes') + ' and left a draft for IT. It does not send it.'; }, no: 'There are no errors to report.' },
+      z: { ok: function (d) { return 'The close for ' + d + ' was published without help: everything that arrived wrong had only one possible fix.'; }, okd: function (d) { return 'The close for ' + d + ' was published with your decisions.'; }, okb: function (d) { return 'The file arrived, everything matched and the close for ' + d + ' was published.'; }, pen: function (n) { return n === 1 ? 'One decision is needed to publish this close.' : n + ' decisions are needed to publish this close.'; }, falta: 'The process stopped: the warehouse file is missing.', parado: 'The close will not be published: a difference was marked for review.', vacio: 'The file has no readable rows.', corre: 'The agents are working.' }, ir: 'Go to the decisions', cargar: 'Load the warehouse file',
+      tit: { precio: 'Unusual price', total: 'The total does not add up', inexistente: 'Code that does not exist', canalno: 'Unrecognized channel', ilegible: 'Unreadable row', bodega: 'Warehouse does not match', bodegas: 'Warehouse does not match for several products', finanzas: 'Finance does not match', repetida: 'Repeated row', canal: 'Misspelled channel', codigo: 'Mistyped code', archivo: 'File that did not arrive' },
+      q: { precio: function (o) { return 'Document ' + o.doc + ' records “' + o.p + '” at ' + o.a + '. The current price in that channel is ' + o.e + (o.v === 10 ? ': it looks like an extra zero.' : '.'); }, total: function (o) { return 'In document ' + o.doc + ', ' + o.u + ' units at ' + o.pr + ' come to ' + o.d + ', but the file says ' + o.a + '.'; }, inexistente: function (o) { return 'Document ' + o.doc + ' uses code “' + o.a + '”, which is not on the product list.' + (o.d ? ' The warehouse shipped ' + o.u + ' extra units of “' + o.p + '”, which has the same price.' : ' There are no clues as to which one it is.'); }, canalno: function (o) { return 'Document ' + o.doc + ' came with the channel “' + o.a + '”.'; }, ilegible: function (o) { return 'Row ' + o.n + ' is missing a value or has a figure that cannot be read.'; }, bodega: function (o) { return '“' + o.p + '”: ' + o.x + ' units were sold and the warehouse shipped ' + o.y + '.'; }, bodegas: function (o) { return 'Units do not match for ' + o.c + ' products.'; }, finanzas: function (o) { return o.can + ': sales add up to ' + o.x + ' and Finance invoiced ' + o.y + '. The difference is ' + o.d + (o.doc ? ', the same as document ' + o.doc + ', which appears not to have been invoiced.' : '.'); } },
+      pr: { precio: 'Change the price to ', total: 'Change the total to ', inexistente: 'Use code ', fuera: 'Leave the row out of the total', cuadra: 'With the proposed corrections, everything else matches the warehouse and Finance.' }, si: 'Approve', no: 'Leave as received', nota: 'Publish with a note', parar: 'Do not publish', des: 'Undo', dec: { si: 'Approved', no: 'Left as received', nota: 'Will be published with a note', parar: 'Will not be published' }, propone: 'Proposal', nadad: 'This close needs no decisions.', nadaf: 'There is nothing to decide yet: the warehouse file has to arrive first.',
+      kt: ['Sales for the day', 'November sales', 'Of the monthly budget', 'What the dashboard would have said unchecked'], dia: function (a, b) { return 'Sales on ' + a + (b ? ', ' + b : ''); }, vs: function (x, d) { return (x >= 0 ? pc(x) + ' above' : pc(-x) + ' below') + ' a normal ' + d; }, gt: 'Daily sales in November', can: 'Channel', dd: 'Day', mes: 'Month', pre: 'Budget', cum: 'Met', tot: 'Total', hasta: function (f) { return 'Data as of ' + f; }, notas: 'Notes on this close', vieja: 'The dashboard has not been updated: it shows the last published close.',
+      res: function (o) { return 'Close for ' + o.f + '\n\nSales came to ' + o.v + ', ' + o.c + '. ' + o.can + ' contributed ' + o.pcan + ', and ' + o.lin + ' was the line with the highest sales. The best-selling product was “' + o.top + '”, with ' + o.tv + '.\n\nNovember stands at ' + o.mes + ', ' + o.pp + ' of the budget, with ' + o.pd + ' of the month gone.' + (o.ag ? '\n\n' + o.ag + ' products closed out of stock: ' + o.al + '.' : '') + (o.no.length ? '\n\nTo be clarified: ' + o.no.join(' ') : ''); }, resno: 'The summary appears once the close is published.', y: ' and ',
+      cor: function (f, l) { return 'To: Head of IT\nSubject: errors in the files for ' + f + '\n\nThese errors arrived in the files for this close:\n\n' + l + '\n\nThey have been fixed or are being decided in the command center. To keep them from happening again, they should be reviewed at the source.'; }, corno: 'There are no errors to report.', cau: { archivo: 'The warehouse file did not arrive on time. An automatic alert would flag it sooner.', repetida: 'The export repeats documents. It needs a unique-document check.', canal: 'The channel is typed by hand. A closed list prevents this.', codigo: 'Codes are accepted in different formats. They should be validated on entry.', precio: 'A price far from the current one was recorded. A limit per product prevents this.', total: 'The total can be typed by hand. It should be calculated.', inexistente: 'The system accepts codes that do not exist.', canalno: 'The system accepts channels that do not exist.', ilegible: 'The system accepts incomplete rows.', bodega: 'There are differences between units sold and units shipped.', finanzas: 'There are recorded sales without an invoice.' }, copiar: 'Copy', copiado: 'Copied',
+      ea: ['To do', 'In progress', 'On hold', 'Done'], ka: ['Open activities', 'Overdue', 'Due this week', 'Finished'], tarea: 'Activity', area: 'Area', fecha: 'Date', av: 'Progress', est: 'Status', todas: 'All areas', todos: 'All statuses', cierre: function (f) { return 'Sales close for ' + f; }, acl: { bodega: 'Clarify the shipping difference for “', finanzas: 'Clarify the invoice for document ', otra: 'Clarify a difference with ' }, venc: 'Overdue', sinact: 'No activities match these filters.', estde: 'Status of ',
+      rg: ['No.', 'Who', 'What was done', 'Before', 'After'], r: { lee: function (n) { return 'Read ' + n + ' rows from the sales file'; }, fuera: 'left out of the total', prop: 'Proposed a correction: ', falta: 'Stopped the process: the warehouse file is missing', ok: 'Compared with the warehouse and Finance: everything matches', dif: 'Found a difference: ', pub: 'Updated the dashboard', pubn: 'Updated the dashboard with notes', res: 'Wrote the summary of the day', bor: 'Left a draft for IT', carga: 'Loaded the warehouse file', edit: 'Changed the sales file', orig: 'Went back to the original file', deshizo: 'Undid the decision: ' }, unid: function (n) { return n + ' units'; }, arch: 'close-log',
+      ed: { ok: 'The agents read your version of the file.', or: 'The original file is in use.' }, ver: function (a, b) { return 'The files for the three days contain ' + a + ' errors planted on purpose. The agents found ' + b + ' and did not flag any correct row.'; }, sint: 'Synthetic data', tuyo: 'File changed by you' } };
+  function L() { return D.documentElement.lang.slice(0, 2) === 'en' ? 'en' : 'es'; } function t() { return T[L()]; } function loc() { return L() === 'en' ? 'en-US' : 'es-CO'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function n(v, d) { d = d || 0; return v.toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }); }
+  function pc(v, d) { d = d === undefined ? 1 : d; var r = +(v * 100).toFixed(d); return n(r === 0 ? 0 : r, d) + (L() === 'en' ? '%' : '\u00a0%'); }
+  function din(v) { return (v < 0 ? '−' : '') + (L() === 'en' ? 'COP\u00a0' + n(Math.abs(v)) : '$' + n(Math.abs(v)) + '\u00a0COP'); }
+  function mil(v) { var x = n(v / 1e6, v < 1e9 ? 1 : 0); return L() === 'en' ? 'COP\u00a0' + x + 'M' : '$' + x + '\u00a0M\u00a0COP'; }
+  function fch(f, sem) { var d = new Date(f + 'T12:00:00Z'), m = t().m[d.getUTCMonth()], q = d.getUTCDate(), s = L() === 'en' ? m + ' ' + q : q + ' ' + m; return sem ? t().ds[d.getUTCDay()] + (L() === 'en' ? ', ' : ' ') + s : s; }
+  function dsem(f) { return t().ds[new Date(f + 'T12:00:00Z').getUTCDay()]; }
+  function nov(k) { return '2026-11-' + (k < 10 ? '0' : '') + k; }
+  function prod(p) { return DB.productos[p][L() === 'en' ? 2 : 1]; } function canal(k) { return DB.canales[k][L() === 'en' ? 2 : 1]; }
+  function lista(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + t().y + a[a.length - 1]; }
+  /* Los números de documento y los códigos no se parten entre líneas */
+  function nb(s) { return esc(s).replace(/\b(?:V-\d+|AND-\d+)\b/g, '<span class="nb">$&</span>'); }
+  function texto(i, s) { $(i).textContent = s; }
+  function chip(c, s) { return '<span class="estado ' + c + '">' + esc(s) + '</span>'; }
+  function kpis(i, a) { $(i).innerHTML = a.map(function (x) { return '<div class="kpi"><b>' + esc(x[0]).replace('\u00a0COP', ' COP').replace('COP\u00a0', 'COP ') + '</b><span>' + esc(x[1]) + '</span></div>'; }).join(''); }
+  function tabla(i, cab, filas, izq) { $(i).innerHTML = '<thead><tr>' + cab.map(function (x, j) { return '<th scope="col"' + (j > izq ? ' class="num"' : '') + '>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + filas.map(function (f) { return '<tr>' + f.map(function (x, j) { return j ? '<td' + (j > izq ? ' class="num"' : '') + '>' + (x && x.h !== undefined ? x.h : esc(x)) + '</td>' : '<th scope="row">' + (x && x.h !== undefined ? x.h : esc(x)) + '</th>'; }).join('') + '</tr>'; }).join('') + '</tbody>'; }
+  function est() { return E.est[E.i]; }
+
+  /* ---------- Lo que dice cada hallazgo ---------- */
+  function desc(q) {
+    var f = q.f; if (!f) return q.tipo === 'finanzas' ? t().q.finanzas({ can: canal(q.can), x: din(q.ventas), y: din(q.facturado), d: din(q.dif), doc: q.doc }) : q.tipo === 'bodegas' ? t().q.bodegas({ c: q.cuantos }) : t().q.bodega({ p: prod(q.p), x: n(q.vendidas), y: n(q.despachadas) });
+    var o = { doc: f.doc, n: f.n, u: f.u, a: q.antes }; if (q.tipo === 'precio') { o.p = prod(f.p); o.a = din(q.antes); o.e = din(q.esperado); o.v = q.veces; } if (q.tipo === 'total') { o.pr = din(f.pr); o.d = din(q.desp); o.a = din(q.antes); } if (q.tipo === 'inexistente' && q.desp) { o.d = q.desp; o.p = prod(q.nuevo.p); } return t().q[q.tipo](o);
+  }
+  function propone(q) { return q.nuevo.fuera ? t().pr.fuera : t().pr[q.tipo] + (q.tipo === 'inexistente' ? q.desp : din(q.desp)); }
+
+  /* ---------- 1 · Agentes ---------- */
+  function pintarAgentes() {
+    var R = E.R, S = R.estado.slice(), c = R.conc, d = fch(R.dia.f, true), an = R.dia.f.slice(8) > 1 ? fch(nov(+R.dia.f.slice(8) - 1), true) : '';
+    var tx = [t().a1(n(R.filas.length), R.autos.length, R.prop.length), !R.hay ? t().a2.falta : (c.dif.length ? t().a2.dif(c.dif.length) : t().a2.ok(c.productos, c.canales)) + (R.prop.some(function (q) { return !q.dec; }) ? t().a2.sup : ''), R.publicado ? (R.notas.length ? t().a3.nota(R.notas.length) : t().a3.si(d)) : t().a3.no(an), R.publicado ? t().a4.si : t().a4.no, R.causas.length ? t().a5.si(R.causas.length) : t().a5.no];
+    var col = { listo: 'ok', nota: 'ok', borrador: 'uso', nada: '', espera: 'dev', falta: 'alerta', parado: 'alerta', nocorre: '', turno: '', corriendo: 'uso' };
+    $('pasos').innerHTML = S.map(function (s, k) { var v = k < E.paso ? s : k === E.paso ? 'corriendo' : 'turno', no = v === 'listo' && k === 2 ? t().pub : t().st[v]; return '<li class="paso"><span class="paso-n" aria-hidden="true">' + (k + 1) + '</span><div><div class="cab"><h3>' + t().ag[k] + '</h3>' + chip(col[v], no) + '</div><p>' + (k < E.paso ? esc(tx[k]) : '&nbsp;') + '</p></div></li>'; }).join('');
+    var toco = Object.keys(est().dec).length, z = E.paso < 5 ? t().z.corre : R.vacio ? t().z.vacio : !R.hay ? t().z.falta : R.estado[1] === 'parado' ? t().z.parado : R.pendientes ? t().z.pen(R.pendientes) : (toco ? t().z.okd : R.dia.falta ? t().z.okb : t().z.ok)(d); texto('cierre', z);
+    $('irDec').hidden = !(E.paso >= 5 && R.hay && R.pendientes); $('cargar').hidden = !(E.paso >= 5 && !R.hay); $('correr').disabled = E.paso < 5;
+    D.querySelectorAll('#dias input').forEach(function (x) { x.checked = +x.value === E.i; }); D.querySelectorAll('.origen').forEach(function (o) { var p = est().ventas !== null; o.className = 'origen estado ' + (p ? 'uso' : 'sint'); o.textContent = p ? t().tuyo : t().sint; });
+  }
+  /* ---------- 2 · Decisiones ---------- */
+  function pintarDecisiones() {
+    var R = E.R, items = !R.hay ? [] : R.prop.map(function (q) { return { q: q, si: 'si', no: 'no' }; }).concat(R.conc.dif.map(function (q) { return { q: q, si: 'nota', no: 'parar' }; }));
+    $('decs').innerHTML = items.map(function (x, k) { var q = x.q; return '<article class="panel c-6 dec" data-k="' + k + '"><div class="cab"><h3 tabindex="-1">' + esc(t().tit[q.tipo]) + '</h3>' + (q.dec ? chip(q.dec === 'si' || q.dec === 'nota' ? 'ok' : q.dec === 'parar' ? 'alerta' : '', t().dec[q.dec]) : chip('dev', t().st.espera)) + '</div><p>' + nb(desc(q)) + '</p>' + (q.f ? '<p class="prop"><b>' + t().propone + ':</b> ' + nb(propone(q)) + '</p>' : '') + '<div class="fila">' + (q.dec ? '<button class="btn" type="button" data-d="">' + t().des + '</button>' : '<button class="btn primary" type="button" data-d="' + x.si + '">' + t()[x.si] + '</button><button class="btn" type="button" data-d="' + x.no + '">' + t()[x.no] + '</button>') + '</div></article>'; }).join('') || '<article class="panel c-12"><p>' + (R.hay ? t().nadad : t().nadaf) + '</p></article>'; E.items = items;
+  }
+  $('decs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var k = +b.closest('.dec').dataset.k, q = E.items[k].q, d = b.dataset.d; E.hist[E.i].push({ d: d || null, ant: q.dec, tipo: q.tipo, q: q }); if (d) est().dec[q.id] = d; else delete est().dec[q.id]; var id = q.id; calcular(); pintar(); var j = E.items.map(function (x) { return x.q.id; }).indexOf(id), h = D.querySelectorAll('#decs .dec h3')[j < 0 ? 0 : j]; if (h) h.focus({ preventScroll: true }); });
+
+  /* ---------- 3 · Tablero ---------- */
+  function escala(mx, k) { var b = mx / k || 1, p = Math.pow(10, Math.floor(Math.log10(b))), s = [1, 2, 2.5, 5, 10].map(function (x) { return x * p; }).filter(function (x) { return x >= b * .999; })[0]; return { paso: s, top: Math.ceil(mx / s - 1e-9) * s || 1 }; }
+  function grafico(id, g) {
+    var c = $(id), svg = c.querySelector('svg'), tip = c.querySelector('.gr-tip'), W = Math.max(250, c.clientWidth), H = 240, l = 48, r = 8, a = 12, b = 28, N = g.N, e = escala(Math.max.apply(null, g.v), 4), u = (W - l - r) / N, s = ''; function X(i) { return l + u * (i + .5); } function Y(v) { return a + (1 - v / e.top) * (H - a - b); }
+    for (var v = 0; v <= e.top * 1.001; v += e.paso) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="var(--line)"/><text x="' + (l - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + n(v / 1e6) + (L() === 'en' ? 'M' : '\u00a0M') + '</text>';
+    for (var i = 0; i < N; i += W < 420 ? 9 : 5) s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + (i ? 'middle' : 'start') + '">' + fch(nov(i + 1)) + '</text>';
+    var w = Math.min(26, u - (u > 5 ? 2 : 1)); g.v.forEach(function (v, i) { var y = Y(v), h = Y(0) - y, q = Math.min(w > 7 ? 4 : 0, h); s += '<path d="M' + (X(i) - w / 2).toFixed(1) + ' ' + Y(0).toFixed(1) + 'v' + (-(h - q)).toFixed(1) + (q ? 'q0 ' + -q + ' ' + q + ' ' + -q : '') + 'h' + (w - 2 * q).toFixed(1) + (q ? 'q' + q + ' 0 ' + q + ' ' + q : '') + 'v' + (h - q).toFixed(1) + 'Z" fill="var(' + (i === g.v.length - 1 ? '--cyan' : '--text-faint') + ')"/>'; });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H); svg.setAttribute('aria-label', g.titulo); svg.innerHTML = s;
+    svg.onpointermove = svg.onpointerdown = function (ev) { var i = Math.floor((ev.clientX - svg.getBoundingClientRect().left - l) / u); if (i < 0 || i >= g.v.length) { tip.style.opacity = 0; return; } tip.innerHTML = '<b>' + fch(nov(i + 1), true) + '</b><br>' + din(g.v[i]); tip.style.opacity = 1; var w = tip.offsetWidth; tip.style.transform = 'translate(' + Math.min(Math.max(0, X(i) + (X(i) > W / 2 ? -w - 12 : 12)), W - w) + 'px,8px)'; }; svg.onpointerleave = svg.onpointercancel = function () { tip.style.opacity = 0; };
+  }
+  function pintarTablero() {
+    var R = E.R, B = R.tablero, f = nov(B.hasta), T0 = B.total; texto('tabHasta', t().hasta(fch(f, true)) + (R.publicado ? '' : '. ' + t().vieja));
+    kpis('kTab', [[mil(T0.dia), t().dia(fch(f, true), R.publicado ? t().vs(T0.dia / B.igual - 1, dsem(f)) : '')], [mil(T0.mes), t().kt[1]], [pc(T0.mes / T0.pre), t().kt[2]]].concat(R.publicado && Math.abs(R.crudo - R.venta) > 1 ? [[mil(R.crudo), t().kt[3]]] : []));
+    grafico('gMes', { N: 30, v: B.serie, titulo: t().gt }); tabla('tMes', [t().fecha, t().tot], B.serie.map(function (v, i) { return [fch(nov(i + 1), true), din(v)]; }), 0);
+    tabla('tCan', [t().can, t().dd, t().mes, t().pre, t().cum], B.canales.map(function (c) { return [canal(c.can), n(c.dia / 1e6, 1), n(c.mes / 1e6), n(c.pre / 1e6), pc(c.mes / c.pre, 0)]; }).concat([[t().tot, n(T0.dia / 1e6, 1), n(T0.mes / 1e6), n(T0.pre / 1e6), pc(T0.mes / T0.pre, 0)]]), 0);
+    $('notas').hidden = !(R.publicado && R.notas.length); $('notasL').innerHTML = R.notas.map(function (q) { return '<li>' + nb(desc(q)) + '</li>'; }).join('');
+    /* 4 · Resumen y 5 · borrador para Tecnología */
+    if (R.publicado) { var mc = B.canales.slice().sort(function (a, b) { return b.dia - a.dia; })[0], ml = B.lineas.indexOf(Math.max.apply(null, B.lineas)); texto('resumen', t().res({ f: fch(R.dia.f, true), v: din(T0.dia), c: t().vs(T0.dia / B.igual - 1, dsem(f)), can: canal(mc.can), pcan: pc(mc.dia / T0.dia, 0), lin: DB.lineas[ml][L() === 'en' ? 1 : 0], top: B.top ? prod(B.top.p) : '–', tv: din(B.top ? B.top.v : 0), mes: din(T0.mes), pp: pc(T0.mes / T0.pre), pd: pc(B.hasta / 30, 0), ag: B.agotados.length, al: lista(B.agotados.map(function (a) { return prod(DB.productos.findIndex(function (p) { return p[0] === a; })); })), no: R.notas.map(desc) })); } else texto('resumen', t().resno); $('cRes').hidden = !R.publicado;
+    var nom = function (k, c) { return c.map(function (x) { return x[0] === 'p' && k === 'bodega' ? prod(+x.slice(1)) : x[0] === 'c' && k === 'finanzas' ? canal(+x.slice(1)) : L() === 'en' ? x.replace('«', '“').replace('»', '”') : x; }).filter(Boolean); }; texto('correo', R.causas.length ? t().cor(fch(R.dia.f, true), R.causas.map(function (c) { var l = nom(c.tipo, c.casos), v = l.slice(0, 5); return '• ' + t().tit[c.tipo] + (l.length ? ' (' + c.casos.length + '): ' + v.join(', ') + (l.length > 5 ? '…' : '') : '') + '\n  ' + t().cau[c.tipo]; }).join('\n')) : t().corno); $('cCor').hidden = !R.causas.length;
+  }
+  D.querySelectorAll('[data-copia]').forEach(function (b) { b.addEventListener('click', function () { var x = $(b.dataset.copia).textContent, ok = function () { b.textContent = t().copiado; setTimeout(function () { b.textContent = t().copiar; }, 1600); }; function viejo() { var a = D.createElement('textarea'); a.value = x; a.style.position = 'fixed'; a.style.opacity = 0; D.body.appendChild(a); a.select(); try { if (D.execCommand('copy')) ok(); } catch (e) { } a.remove(); b.focus(); } if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(x).then(ok, viejo); else viejo(); }); });
+
+  /* ---------- 4 · Actividades ---------- */
+  function dias(a, b) { return Math.round((new Date(b + 'T12:00:00Z') - new Date(a + 'T12:00:00Z')) / 864e5); }
+  function actividades() {
+    var R = E.R, A = [{ k: 'cierre', n: t().cierre(fch(R.dia.f)), a: 'Datos', f: HOY, av: R.publicado ? 100 : Math.round(R.estado.filter(function (s) { return ['listo', 'nota', 'borrador', 'nada'].indexOf(s) >= 0; }).length * 20), e: R.publicado ? 3 : 2, fijo: true }];
+    R.notas.forEach(function (q) { A.push({ k: q.id, n: q.tipo === 'bodega' ? t().acl.bodega + prod(q.p) + (L() === 'en' ? '”' : '»') : q.tipo === 'finanzas' && q.doc ? t().acl.finanzas + q.doc : t().acl.otra + (q.tipo === 'finanzas' ? (L() === 'en' ? 'Finance' : 'Finanzas') : (L() === 'en' ? 'the warehouse' : 'Bodega')), a: q.tipo === 'finanzas' ? 'Finanzas' : 'Bodega y despachos', f: '2026-12-02', av: 0, e: E.extra[q.id] || 0, x: true }); });
+    return A.concat(ACT.map(function (a, i) { return { k: i, n: a[L() === 'en' ? 1 : 0], a: a[2], f: a[3], av: E.act[i] === 3 ? 100 : a[4] === 100 ? 90 : a[4], e: E.act[i] }; })).map(function (x) { if (x.x && x.e === 3) x.av = 100; x.v = x.e !== 3 && x.f < HOY; return x; });
+  }
+  function pintarActividades() {
+    var A = actividades(), ab = A.filter(function (x) { return x.e !== 3; }), V = A.filter(function (x) { return (!E.area || x.a === E.area) && (E.estado === '' || (E.estado === 'v' ? x.v : x.e === +E.estado)); }).sort(function (a, b) { return (a.e === 3) - (b.e === 3) || (a.f < b.f ? -1 : a.f > b.f ? 1 : 0); }), area = function (a) { return L() === 'en' ? AREAS[a] : a; };
+    kpis('kAct', [[n(ab.length), t().ka[0]], [n(ab.filter(function (x) { return x.v; }).length), t().ka[1]], [n(ab.filter(function (x) { var d = dias(HOY, x.f); return d >= 0 && d <= 5; }).length), t().ka[2]], [n(A.length - ab.length), t().ka[3]]]);
+    var s = $('fArea'); s.innerHTML = '<option value="">' + t().todas + '</option>' + Object.keys(AREAS).map(function (a) { return '<option value="' + a + '"' + (a === E.area ? ' selected' : '') + '>' + area(a) + '</option>'; }).join(''); $('fEst').innerHTML = [['', t().todos], ['v', t().venc]].concat(t().ea.map(function (x, i) { return ['' + i, x]; })).map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === E.estado ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('');
+    tabla('tAct', [t().tarea, t().area, t().fecha, t().av, t().est], V.map(function (x) { return [x.n, area(x.a), { h: esc(fch(x.f)) + (x.v ? ' ' + chip('alerta', t().venc) : '') }, { h: '<span class="av"><i style="width:' + x.av + '%"></i></span><span class="av-n">' + pc(x.av / 100, 0) + '</span>' }, { h: x.fijo ? chip(x.e === 3 ? 'ok' : 'dev', x.e === 3 ? t().ea[3] : t().ea[2]) : '<select data-k="' + esc(x.k) + '" aria-label="' + esc(t().estde + x.n) + '">' + t().ea.map(function (o, i) { return '<option value="' + i + '"' + (i === x.e ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>' }]; }), 9); $('sinAct').hidden = !!V.length; texto('sinAct', t().sinact);
+  }
+  $('tAct').addEventListener('change', function (e) { var k = e.target.dataset.k; if (k === undefined) return; if (/^\d+$/.test(k)) E.act[+k] = +e.target.value; else E.extra[k] = +e.target.value; pintarActividades(); var x = [].filter.call(D.querySelectorAll('#tAct select'), function (s) { return s.dataset.k === k; })[0]; (x || $('fEst')).focus(); });
+  $('fArea').addEventListener('change', function () { E.area = this.value; pintarActividades(); }); $('fEst').addEventListener('change', function () { E.estado = this.value; pintarActividades(); });
+
+  /* ---------- 5 · Registro ---------- */
+  function valor(tipo, v) { return v === undefined || v === null ? '' : tipo === 'precio' || tipo === 'total' ? din(v) : String(v); }
+  function registro() {
+    var R = E.R, F = [], x = t().r, g = t().ag, p = function (q, h, a, d) { F.push([q, h, a || '', d || '']); }, tit = function (q) { return t().tit[q.tipo] + (q.f ? ' · ' + (q.f.doc || '#' + q.f.n) : q.tipo === 'finanzas' ? ' · ' + canal(q.can) : q.tipo === 'bodega' ? ' · ' + prod(q.p) : ''); };
+    p(g[0], x.lee(n(R.filas.length))); R.autos.forEach(function (a) { p(g[0], tit(a), a.tipo === 'repetida' ? din(a.f.tot) : a.antes, a.tipo === 'repetida' ? x.fuera : a.can !== undefined ? canal(a.can) : a.desp); });
+    R.prop.forEach(function (q) { p(g[0], x.prop + tit(q), valor(q.tipo, q.antes) || q.f.crudo, q.nuevo.fuera ? x.fuera : valor(q.tipo, q.desp)); });
+    if (!R.hay) p(g[1], x.falta); else { if (R.dia.falta) { p(g[1], x.falta); p(t().per, x.carga); } if (!R.conc.dif.length) p(g[1], x.ok); R.conc.dif.forEach(function (q) { p(g[1], x.dif + tit(q), q.tipo === 'finanzas' ? din(q.ventas) : q.tipo === 'bodega' ? t().unid(q.vendidas) : '', q.tipo === 'finanzas' ? din(q.facturado) : q.tipo === 'bodega' ? t().unid(q.despachadas) : ''); }); }
+    E.hist[E.i].forEach(function (h) { if (h.t) p(t().per, x[h.t]); else p(t().per, (h.d ? '' : x.deshizo) + tit(h.q), h.d ? t().st.espera : t().dec[h.ant], h.d ? t().dec[h.d] : t().st.espera); });
+    if (R.publicado) { p(g[2], R.notas.length ? x.pubn : x.pub, mil(R.tablero.total.mes - R.tablero.total.dia), mil(R.tablero.total.mes)); p(g[3], x.res); } if (R.causas.length) p(g[4], x.bor); return F;
+  }
+  function pintarRegistro() { tabla('tReg', t().rg, registro().map(function (f, i) { return [i + 1].concat(f); }), 9); }
+  $('aCsv').addEventListener('click', function () { var s = L() === 'en' ? ',' : ';', q = function (z) { z = String(z).replace(/\u00a0/g, ' '); if (/^[=+@\t\r]/.test(z) || /^-\D/.test(z)) z = "'" + z; return /[",;\n]/.test(z) ? '"' + z.replace(/"/g, '""') + '"' : z; }, a = D.createElement('a'), u = URL.createObjectURL(new Blob(['\ufeff' + [t().rg.concat([t().sint])].concat(registro().map(function (f, i) { return [i + 1].concat(f, ['Andarela']); })).map(function (r) { return r.map(q).join(s); }).join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' })); a.href = u; a.download = t().arch + '-' + E.R.dia.f + '.csv'; D.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); });
+
+  /* ---------- Correr ---------- */
+  function calcular() { E.R = Agentes.correr(DB, E.i, est()); }
+  function pintar() { pintarAgentes(); pintarDecisiones(); pintarTablero(); pintarActividades(); pintarRegistro(); D.querySelectorAll('[data-copia]').forEach(function (b) { b.textContent = t().copiar; }); var a = 0, b = 0; DB.dias.forEach(function (d, i) { var R = Agentes.correr(DB, i, { bodega: true }); a += d.sembrados; b += R.autos.length + R.prop.length + R.conc.dif.length; }); texto('verdad', t().ver(a, b)); }
+  var reloj = null; function correr() { calcular(); clearInterval(reloj); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { E.paso = 5; pintar(); return; } E.paso = 0; pintarAgentes(); reloj = setInterval(function () { E.paso++; if (E.paso >= 5) { clearInterval(reloj); pintar(); } else pintarAgentes(); }, 480); }
+  function archivo() { $('archivoT').value = est().ventas === null ? DB.dias[E.i].ventas : est().ventas; texto('estadoArch', est().ventas === null ? '' : t().ed.ok); $('bodegaT').textContent = E.R && !E.R.hay ? t().tit.archivo : DB.dias[E.i].bodega; $('finT').textContent = DB.dias[E.i].finanzas; }
+  $('dias').addEventListener('change', function (e) { E.i = +e.target.value; correr(); archivo(); }); $('correr').addEventListener('click', correr);
+  $('cargar').addEventListener('click', function () { est().bodega = true; correr(); archivo(); });
+  $('usarArch').addEventListener('click', function () { var v = $('archivoT').value.slice(0, 4e5); est().ventas = v === DB.dias[E.i].ventas ? null : v; est().dec = {}; E.hist[E.i].push({ t: est().ventas === null ? 'orig' : 'edit' }); correr(); texto('estadoArch', est().ventas === null ? t().ed.or : t().ed.ok); });
+  $('original').addEventListener('click', function () { var h = est().ventas !== null; est().ventas = null; est().bodega = false; est().dec = {}; E.hist[E.i] = h ? E.hist[E.i].concat([{ t: 'orig' }]) : []; correr(); archivo(); texto('estadoArch', t().ed.or); });
+  $('irDec').addEventListener('click', function () { var h = D.querySelector('#decs .dec:has([data-d=si]) h3, #decs .dec:has([data-d=nota]) h3'); if (h) h.focus({ preventScroll: true }); });
+
+  calcular(); pintar(); archivo(); D.addEventListener('jdc:cambio', function () { pintar(); archivo(); });
+  var an = innerWidth, tm; addEventListener('resize', function () { if (innerWidth === an) return; an = innerWidth; clearTimeout(tm); tm = setTimeout(pintar, 120); });
+})();
+</script>
+<script id="jdc-pagina">
+/* JDC página v1.3 · idioma, tema, menú, progreso, fondo y aparición. Para páginas nuevas (las ya publicadas traen su propia versión) */
+(function(){var D=document,H=D.documentElement,B=D.body,$=function(i){return D.getElementById(i)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function idioma(l){H.lang=l;D.querySelectorAll('#langToggle button').forEach(function(b){var on=b.dataset.lang===l;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
+var m=D.querySelector('meta[name="description"]');if(m&&m.dataset.en){m.dataset.es2=m.dataset.es2||m.content;m.content=l==='en'?m.dataset.en:m.dataset.es2}
+D.dispatchEvent(new Event('jdc:cambio'))}
+var q=new URLSearchParams(location.search).get('lang'),g=store.get('jdc-lang');
+idioma(q==='es'||q==='en'?q:g==='es'||g==='en'?g:/^en\b/i.test(navigator.language||'')?'en':'es');
+$('langToggle').addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b){store.set('jdc-lang',b.dataset.lang);idioma(b.dataset.lang)}});
+$('tema').addEventListener('click',function(){var o=B.classList.toggle('theme-dark');store.set('jdc-theme',o?'dark':'light');D.dispatchEvent(new Event('jdc:cambio'))});
+var nb=$('navBurger'),nl=$('navLinks');
+if(nb&&nl){nb.onclick=function(){nb.setAttribute('aria-expanded',nl.classList.toggle('open'))};
+nl.addEventListener('click',function(e){if(e.target.closest('a')){nl.classList.remove('open');nb.setAttribute('aria-expanded',false)}})}
+var pr=$('prog');addEventListener('scroll',function(){pr.style.width=H.scrollTop/(H.scrollHeight-H.clientHeight)*100+'%'},{passive:true});
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!red)addEventListener('pointermove',function(e){B.style.setProperty('--mx',e.clientX+'px');B.style.setProperty('--my',e.clientY+'px')},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{rootMargin:'0px 0px -40px 0px'});
+D.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=i%6*70+'ms';io.observe(el)});
+/* Capturas: <button data-z="imagen-grande.png"> dentro de .cap amplía la imagen; sin valor, usa la misma */
+var zs=D.querySelectorAll('.cap button[data-z]');if(zs.length){var zb=B.appendChild(D.createElement('div')),zi=zb.appendChild(D.createElement('img')),zf;
+zb.className='ampliar';zb.setAttribute('role','dialog');zb.setAttribute('aria-modal','true');zb.tabIndex=-1;
+var zc=function(){zb.classList.remove('on');if(zf)zf.focus()};
+zs.forEach(function(b){b.addEventListener('click',function(){var m=b.querySelector('img');zf=b;zi.src=b.dataset.z||m.src;zi.alt=m.alt;zb.setAttribute('aria-label',m.alt||b.getAttribute('aria-label'));zb.classList.add('on');zb.focus()})});
+zb.addEventListener('click',zc);addEventListener('keydown',function(e){if(e.key==='Escape'&&zb.classList.contains('on'))zc()})}
+var cv=$('bg'),cx=cv.getContext('2d'),P=[],W,A;
+function rs(){W=cv.width=innerWidth;A=cv.height=innerHeight;P=Array.from({length:Math.min(60,Math.round(W/24))},function(){return{x:Math.random()*W,y:Math.random()*A,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}})}
+rs();addEventListener('resize',rs);
+(function fr(){cx.clearRect(0,0,W,A);cx.fillStyle=cx.strokeStyle=getComputedStyle(B).getPropertyValue('--grad-a').trim();
+P.forEach(function(p,i){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>A)p.vy*=-1;cx.globalAlpha=.35;cx.beginPath();cx.arc(p.x,p.y,1.4,0,7);cx.fill();
+for(var j=i+1;j<P.length;j++){var d=Math.hypot(p.x-P[j].x,p.y-P[j].y);if(d<120){cx.globalAlpha=(1-d/120)*.12;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(P[j].x,P[j].y);cx.stroke()}}});
+if(!red)requestAnimationFrame(fr)})()})();
+</script>
+<script id="jdc-nav">
+/* JDC navegación v1.3 · textos ES/EN de la estructura, enlaces entre páginas y sección activa */
+(function(){var D=document,B=D.body,H=D.documentElement;
+function lang(){return H.lang.slice(0,2)==='en'?'en':'es'}
+function tema(){return B.classList.contains('theme-dark')?'dark':'light'}
+/* Textos de la estructura: data-es / data-en y data-es-aria / data-en-aria */
+function textos(){var l=lang();
+/* Enlaces a otros sitios (target=_blank): flecha y aviso para lector de pantalla */
+D.querySelectorAll('a[target="_blank"]').forEach(function(a){if(a.querySelector('.ext-ic'))return;
+var i=D.createElement('span'),t=D.createElement('span');i.className='ext-ic';i.setAttribute('aria-hidden','true');i.textContent='↗';
+t.className='sr-only';t.setAttribute('data-es',' (se abre en otra pestaña)');t.setAttribute('data-en',' (opens in a new tab)');
+a.appendChild(i);a.appendChild(t);a.rel='noopener noreferrer'});
+D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
+D.querySelectorAll('[data-es-aria]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-'+l+'-aria'))});
+var b=D.querySelector('.theme-toggle');if(b)b.textContent=tema()==='dark'?'☀':'🌙'}
+/* Si la dirección trae ?lang o ?theme, sigue al día cuando la persona los cambia */
+function direccion(){try{var u=new URL(location.href),p=u.searchParams,c=false;
+[['lang',lang()],['theme',tema()]].forEach(function(x){if(p.has(x[0])&&p.get(x[0])!==x[1]){p.set(x[0],x[1]);c=true}});
+if(c)history.replaceState(history.state,'',u)}catch(e){}}
+/* Enlaces entre páginas del portafolio (data-int): llevan el idioma y el tema vigentes */
+function enlace(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;
+try{var u=new URL(a.href);u.searchParams.set('lang',lang());u.searchParams.set('theme',tema());a.href=u.href}catch(e){}}
+['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,enlace,true)});
+/* Brillo de la tarjeta: sigue al cursor */
+D.addEventListener('pointermove',function(e){var p=e.target.closest&&e.target.closest('.panel');if(!p)return;var r=p.getBoundingClientRect();
+p.style.setProperty('--px',e.clientX-r.left+'px');p.style.setProperty('--py',e.clientY-r.top+'px')},{passive:true});
+/* Al imprimir o guardar en PDF: siempre en tema claro; al terminar vuelve el que estaba */
+var osc=false;addEventListener('beforeprint',function(){if(B.classList.contains('theme-dark')){osc=true;B.classList.remove('theme-dark')}});
+addEventListener('afterprint',function(){if(osc){osc=false;B.classList.add('theme-dark')}});
+new MutationObserver(function(){textos();direccion()}).observe(H,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(function(){textos();direccion()}).observe(B,{attributes:true,attributeFilter:['class']});
+window.JDC={textos:textos};textos()})();
+/* JDC nav-activa */(function(){const L=[...document.querySelectorAll('.nav-links a')].map(a=>{const h=a.getAttribute('href')||'';const id=a.dataset.target||(h.startsWith('#')?h.slice(1):'');const el=id&&document.getElementById(id);return el?{a,el:el.closest('section,.section-block')||el}:null}).filter(Boolean);if(!L.length)return;let raf=0;function upd(){raf=0;const off=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||64)+96;let cur=null;for(const x of L){if(x.el.getBoundingClientRect().top-off<=0)cur=x}if(cur&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=L[L.length-1];L.forEach(x=>{const on=x===cur;x.a.classList.toggle('active',on);on?x.a.setAttribute('aria-current','location'):x.a.removeAttribute('aria-current')})}addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
+</script>
+<script id="jdc-visitas">if(/\.vercel\.app$/.test(location.hostname)){var v=document.createElement("script");v.defer=true;v.src="/_vercel/insights/script.js";document.head.appendChild(v)}</script>
+</body>
+</html>
