@@ -4,6 +4,8 @@
 
 **En línea:** https://jdc-centro-de-mando.vercel.app
 
+![Centro de mando en un portátil y un teléfono](imagenes/app/lamina-oscuro-es.webp)
+
 - **Los agentes:** limpian el archivo de ventas, lo comparan con otros reportes, actualizan el tablero y escriben el resumen.
 - **Control humano:** corrigen solos lo que tiene una única respuesta posible y preguntan todo lo que cambia una cifra. No publican cifras sin revisar.
 - **Registro:** cada cambio queda anotado con el valor anterior y se puede descargar.
@@ -11,7 +13,7 @@
 - **Alcance:** en esta demostración los agentes son reglas programadas que corren en el navegador. No llaman a un modelo de IA.
 - La empresa, **Andarela, es ficticia**. Sus ventas, productos y actividades son **datos sintéticos**, inventados desde cero.
 
-Un solo archivo `index.html` con HTML, CSS y JavaScript, sin frameworks. Español e inglés.
+`index.html` presenta la herramienta y `app/index.html` es la aplicación. HTML, CSS y JavaScript, sin frameworks. Español e inglés.
 
 **EN** · A demonstration of a daily sales close: five agents check the figures and a person decides on whatever does not add up.
 
@@ -24,6 +26,6 @@ Un solo archivo `index.html` con HTML, CSS y JavaScript, sin frameworks. Españo
 - **Scope:** in this demonstration the agents are programmed rules that run in the browser. They do not call an AI model.
 - The company, **Andarela, is fictional**. Its sales, products and activities are **synthetic data**, made up from scratch.
 
-A single `index.html` file with HTML, CSS and JavaScript, no frameworks. Spanish and English.
+`index.html` introduces the tool and `app/index.html` is the app. HTML, CSS and JavaScript, no frameworks. Spanish and English.
 
 © Juan David Cano · Todos los derechos reservados · All rights reserved
